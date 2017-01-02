@@ -172,6 +172,16 @@ Fields| A list of metricID wich will be part of this measurement and what to do 
 
 ## 4- Defining Measurement Groups
 
+A Measurement Group is a collection  of measurements, and its main goal is to act as a "Product" or "Device Model" Template. Once defined should be easy creating new devices and only adding this measurement group. You can add as many measurements as you wish.
+
+Config parameters are
+
+  Config Parameter| Description
+----------------|----------------
+id| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as , should be unique in the database
+Measurements| A list of measurement id's
+Description| A description text for the  measurement group.
+
 ## 5- Defining Measurement Filters
 
 ## 6- Defining Snmp Devices
