@@ -4,8 +4,6 @@
 
 SnmpCollector is an Open Source tool an  is full featured Generic SNMP data collector with Web Administration Interface witch has as main goal simplify  the configuration for getting data from any  device witch snmp protocol support and send resulting data to a influxdb.
 
-The main goal of the snmpcollector develo
-
 ## Features
 
 These are the features for the snmp agent and the webui embedded tool
