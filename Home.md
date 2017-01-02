@@ -36,21 +36,16 @@ These are the features for the snmp agent and the webui embedded tool
 * Online device activation/deactivation , and log 
 * REST API support
 
-# Installation 
+# Installation and Setup
 
-Head to and download the latest release.
+Head to and download the latest release and Install the suitable package  for your distribution
 
 Debian | RedHat
 -------|--------
 [deb](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb)|[rpm](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm)
 
-If you have any problems please open issue to the snmpcollector
+Check an feel free to change any of the predefined parameters in the  main configuration placed  in   /etc/snmpcollector/config.toml
 
-# Configuration 
-
-## 1.- Main configuration 
-
-Default config file  /etc/snmpcollector/config.toml
 
 ````toml
 ############################
@@ -130,7 +125,13 @@ Default config file  /etc/snmpcollector/config.toml
  #When more than one instance you will need customize the cookie_id allowing navigate to all instances
  cookieid ="my_instance_cookie"
 ````
- 
+
+After that you will be able to start an snmpcollector agent instance with a  zero configuration (without devices or metric definitions).
+
+If you have any problems please open issue to the snmpcollector team
+
+#  SNMP/Devices Configuration 
+
 ## 1- Adding Influxdb output databases
 
 ## 2- Defining Metrics 
@@ -151,6 +152,23 @@ Description | any useful discretion to understand data gathered for this metric 
 The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
 
 ## 3- Defining Measurements
+[Measurements](https://docs.influxdata.com/influxdb/v1.1/concepts/glossary/#measurement) are the basic Influxdb structure let us group series of the  same type/origin.
+
+When data are gathered from  SNMP devices we can group them together as we wish when snmp data are scalar objects but is mandatory  group snmp tabular objects in the same measurement.
+
+These are the main configuration  parameters
+   
+  Config Parameter| Description
+----------------|----------------
+id| Text String that uniquely identify the measurement recommended use the MIB Name prefixed/suffixed with some other string data we can easily identify (as manufacturer or model) that will help us to look in the Measurement config section, should be unique in the database
+Name|This will be the Measurement name created in the Database when sending data, will let us to query data with  "SELECT * from <Name>..."
+GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group arbitrary scalar metrics.</li><li><strong>(snmp Table) Direct Indexed Tag</strong>: in this mode you will be able to group tabular based data and the specified BaseIndex will give us the TAG name to identify any table row.</li><li><strong>(snmp Table) Indirect Indexed Tag </strong>: in  this mode you will  be able to group tabular based data but we need get TAG name from other table so will need 2 diferent OID's de IndexOID and de TagOID ( from other table)</li></ul>
+IndexOID| (only required for SNMP Table based data) The OID will be queried to get row Tag Values of the table.
+TagOID|(only required for SNMP indirect Tag based data) the OID will be queried to get TAG value names from other table.
+IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
+IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
+Fields| A list of metricID wich will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>always send:</strong>in this mode the vale gathered for  this Metric by the agent will be sent to the output db</li><li><strong>never send:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li><ul>      
+
 
 ## 4- Defining Measurement Groups
 
