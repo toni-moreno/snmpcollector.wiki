@@ -130,9 +130,31 @@ If you have any problems please open issue to the snmpcollector team
 
 #  SNMP/Devices Configuration 
 
+## 1. WebUI access.
+
+Open the url http://your_snmpcollector_agent_host:8090/ 
+
+![login](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Login/Login_BASE.JPG)
+
+You will be prompted to insert valid credentials.
+
+_snmpcollector has not yet support for diferent users with customized Access control , by now, has only one administrative user that can be customized into the config.toml section with full access to all devices, configurations, runtime , console_
+
 ## 1- Adding Influxdb output databases
 
+Fist you need is create a new Influxdb output database.
+
+
+
 ## 2- Defining Metrics 
+
+At the metric config view 
+
+![Metric Config Viewer](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/filtered_table_example.JPG)
+
+click on new and 
+
+![create metric](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/edit_filled.JPG)
 
 Config Parameter| Description
 ----------------|----------------
@@ -153,6 +175,10 @@ The SnmpCollector Metric engine computes all its data and sent them as floating 
 [Measurements](https://docs.influxdata.com/influxdb/v1.1/concepts/glossary/#measurement) are the basic Influxdb structure let us group series of the  same type/origin.
 
 When data are gathered from  SNMP devices we can group them together as we wish when snmp data are scalar objects but is mandatory  group snmp tabular objects in the same measurement.
+
+On the measurement view click new and you will see a form that you will use to create measurements.
+
+![Measurement edit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/edit_example.JPG)
 
 These are the main configuration  parameters
    
