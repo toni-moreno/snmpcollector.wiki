@@ -140,13 +140,38 @@ Open the url http://your_snmpcollector_agent_host:8090/
 
 You will be prompted to insert valid credentials.
 
+Once logged you will see the main Runtime view with a list of devices and it's state.
+
+![after_login](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Login/first_view_on_login.jpg)
+
 _snmpcollector has not yet support for diferent users with customized Access control , by now, has only one administrative user that can be customized into the config.toml section with full access to all devices, configurations, runtime , console_
 
 ## 1- Adding Influxdb output databases
 
-Fist you need is create a new Influxdb output database.
+Fist you need is create a new Influxdb output database. 
 
+![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_list.jpg)
 
+In the Influx servers list click on new.
+
+![Influx servers edit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
+
+These are the follogin parameters, that let you create an HTTP based Influxdb Connection
+
+Config Parameter| Description
+----------------|----------------
+id| Text String that uniquely identify the influxdb connection
+Host| the hostname/IP to connect
+Port| the port to connect
+DB| the influxdb Database
+User| the user which you neet to login to the influx db
+Password|a valid password
+Retention Policy|
+Timeout|
+User Agent|
+Description|
+
+(Pending define default and dummy influxservers)
 
 ## 2- Defining Metrics 
 
