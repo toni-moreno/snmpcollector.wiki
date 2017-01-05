@@ -17,8 +17,8 @@ These are the features for the snmp agent and the webui embedded tool
 * Support for Online Post Process data from previously gathered data 
 * Gather of SNMP Scalar an Tabular values.
 * Support for filtering table rows, based on snmp data conditions (OIDConditions)
-* Support for table row filtering,based on fixed rules (fileConditions) 
-* Support for Overide column aliases with custom labels
+* Support for table row filtering,based on fixed rules (fileConditions) --compatibility with influxsnmp tool--
+* Support for Override column aliases with custom labels
 * Send self monitoring stats to any influxdb 
 * Support for Influxdb > 1.0
 * SQLite/MySQL SQL based configuration 
@@ -144,7 +144,7 @@ Once logged you will see the main Runtime view with a list of devices and it's s
 
 ![after_login](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Login/first_view_on_login.jpg)
 
-_snmpcollector has not yet support for diferent users with customized Access control , by now, has only one administrative user that can be customized into the config.toml section with full access to all devices, configurations, runtime , console_
+_snmpcollector has not yet support for different users with customized Access control , right now It has only one administrative user that can be customized into the [database] config.toml section with full access to all devices, configurations, runtime , console_
 
 ## 1- Adding Influxdb output databases
 
@@ -156,7 +156,7 @@ In the Influx servers list click on new.
 
 ![Influx servers edit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
 
-These are the follogin parameters, that let you create an HTTP based Influxdb Connection
+These are the following parameters, that let you create an HTTP based Influxdb Connection
 
 Config Parameter| Description
 ----------------|----------------
@@ -164,12 +164,18 @@ id| Text String that uniquely identify the influxdb connection
 Host| the hostname/IP to connect
 Port| the port to connect
 DB| the influxdb Database
-User| the user which you neet to login to the influx db
+User| the user which you need to login to the influx db
 Password|a valid password
-Retention Policy|
+Retention Policy| the  database retention  policy
 Timeout|
-User Agent|
-Description|
+User Agent| HTTP user agent sent to the database backend ( useful to debug input data from de backend view), if not set the agent will send as user agent _snmpCollector-`<InstanceID>`_ (from the [general] config.toml section)
+Description| some useful description to administrators
+
+### Dummy Server 
+On first execution , there is not any database configured, and anyway you could add devices and restart agent. In this  scenario a internal "dummy Server" is created to send data from all gathered devices, and finally this dummy server will discard them.
+
+### The "default" Server
+SnmpCollector is able to send its own stats to a InfluxDB , It will look for a influx-server  named "default" to use as output backend, if doesn't exist It will send over the Dummy Server.
 
 (Pending define default and dummy influxservers)
 
@@ -179,7 +185,7 @@ At the metric config view
 
 ![Metric Config Viewer](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/filtered_table_example.JPG)
 
-click on new and 
+click on new and will appear the following form:
 
 ![create metric](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/edit_filled.JPG)
 
@@ -213,12 +219,12 @@ These are the main configuration  parameters
 ----------------|----------------
 id| Text String that uniquely identify the measurement recommended use the MIB Name prefixed/suffixed with some other string data we can easily identify (as manufacturer or model) that will help us to look in the Measurement config section, should be unique in the database
 Name|This will be the Measurement name created in the Database when sending data, will let us to query data with  "SELECT * from <Name>..."
-GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group arbitrary scalar metrics.</li><li><strong>(snmp Table) Direct Indexed Tag</strong>: in this mode you will be able to group tabular based data and the specified BaseIndex will give us the TAG name to identify any table row.</li><li><strong>(snmp Table) Indirect Indexed Tag </strong>: in  this mode you will  be able to group tabular based data but we need get TAG name from other table so will need 2 diferent OID's de IndexOID and de TagOID ( from other table)</li></ul>
+GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group arbitrary scalar metrics.</li><li><strong>(snmp Table) Direct Indexed Tag</strong>: in this mode you will be able to group tabular based data and the specified BaseIndex will give us the TAG name to identify any table row.</li><li><strong>(snmp Table) Indirect Indexed Tag </strong>: in  this mode you will  be able to group tabular based data but we need get TAG name from other table so will need 2 different OID's de IndexOID and de TagOID ( from other table)</li></ul>
 IndexOID| (only required for SNMP Table based data) The OID will be queried to get row Tag Values of the table.
 TagOID|(only required for SNMP indirect Tag based data) the OID will be queried to get TAG value names from other table.
 IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
 IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
-Fields| A list of metricID wich will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>always send:</strong>in this mode the vale gathered for  this Metric by the agent will be sent to the output db</li><li><strong>never send:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li><ul>      
+Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>always send:</strong>in this mode the vale gathered for  this Metric by the agent will be sent to the output db</li><li><strong>never send:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li><ul>      
 
 
 ## 4- Defining Measurement Groups
@@ -235,7 +241,65 @@ Description| A description text for the  measurement group.
 
 ## 5- Defining Measurement Filters
 
+Filters has only sense over indexed measurements (snmp tables), the goal of these filters are limit the amount of data sent to the backend, and it will be related to the data contained in  the measurement, so it will be applied only to the selected measurement 
+
+![measurement filters list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/MeasurementFilters/config_measurement_filter_list.jpg)  
+
+In the above list you could see a `filter_port_if_status_up` defined as a condition  over and OID. Only indexes which will match the condition will be selected to send data to the  database backend. 
+
+_Filter and Re-Indexing measurements are performed periodically and controlled by the "Update Filter" device parameter_
+
+There is two filter types.
+#### Type OID Condition
+
+It will apply a logical condition over the result of a snmp query over an OID.
+
+![OidCondition](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/MeasurementFilters/config_measurement_filter_edit_oidcondition.jpg)
+
+### Type File
+
+It will apply filtering over the indexes of the measurement taken as values an input file
+
+![FileCondigion](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/MeasurementFilters/config_measurement_filter_edit_filecondition.jpg)
+
+File must a TXT file placed at the config directory with the following scheme.
+
+```txt
+#this is a comment
+eth0
+#following interface has a name defined as an alias	
+eth2  backup_net
+sit0	
+```
+_This filter mode is mainly maintained for compatibility with the influxsnmp tool, it is planned for 1.0 version to create a similar custom filtering from the webUI and stored over the database _
+
+These are all parameters.
+
+
+Config Parameter| Description
+----------------|----------------
+id| Text String for each
+MeasurementID| The measurement on which filter could be applied if selected in the device.
+Filter Type| <ul><li>OID Condition</li><li>File Condition</li></ul>
+File Name|(Only apply on the File Filter type) the file name by example ("my_filer_file_for_device_xxxxx.txt")
+Enable Alias|(Only apply on the File Filter type) after filtering it takes 2on column if defined as a TAG for the measurement better than the original name ( in the first column)
+OID condition|(Only apply on the OID Condition Filter type) the OID will be used to get and evaluate data.
+Condition Type| These are all possible conditions <br/><br/><ul><li><strong>neq</strong>: returns true if value is equal (number evaluation)</li><li><strong>nlt</strong>:returns true if value is less than (number evaluation)</li><li><strong>ngt</strong>:returns true if value is greather than (number evaluation)</li><li><strong>nge</strong>:returns true if value is greater or equal than (number evaluation)</li><li><strong>nle</strong>:returns true if value is less or equal  (number evaluation)</li><li><strong>match</strong>:returns true if value match (regex string evaluation)</li><li><strong>nomatch</strong>:returns true if value not match (regex string evaluation)</li></ul>
+Condition Value| the number or regex will apply to filter result from queried snmp OID's 
+ 
+
 ## 6- Defining Snmp Devices
+
+Over the list view click on New button 
+
+![snmp device list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_list.jpg)
+
+And a big form with a lot of option will  appear.
+
+![snmp device edit1](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_edit_1.jpg)
+![snmp device edit2](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_edit_2.jpg)
+
+These are the parameters
 
 Config Parameter| Description
 ----------------|----------------
@@ -253,8 +317,8 @@ v3privpass|(snmpv3 only) Privacy password
 v3privprot|(snmpv3 only) Privacy Protocol values should be any of [ "DES", "AES"]
 freq| Frequency of polling in seconds ( default 30 sec if not set)
 FilterUpdate| Number pof complete polls that agent will wait before perform snmp table index/filter updates , the final update time will be  Freq*FilterUpdate ( in seconds) Default 1h 
-DeviceTagName| Tag name the agnet will send to the output db  (default : "device"), could be any of the other more explicit tagname depending on the device type, context , by example  (router,switch,firewall,dns..etc)
-DeviceTagValue| could be one of these:<br><ul><li><strong>id</strong>: will send as device tag the configured ID for this measuremnt</li><li><strong>Host</strong>will send as device tag data configured in the Host configuration (name or IP).
+DeviceTagName| Tag name the agent will send to the output db  (default : "device"), could be any of the other more explicit tagname depending on the device type, context , by example  (router,switch,firewall,dns..etc)
+DeviceTagValue| could be one of these:<br><ul><li><strong>id</strong>: will send as device tag the configured ID for this measurement</li><li><strong>Host</strong>will send as device tag data configured in the Host configuration (name or IP).
 ExtraTags|an array of tags for this device that will be sent on all its measurements.
 Measurement Groups|an array of Measurement Group ID.
 Filters| an array for configured filters
