@@ -323,5 +323,24 @@ ExtraTags|an array of tags for this device that will be sent on all its measurem
 Measurement Groups|an array of Measurement Group ID.
 Filters| an array for configured filters
 
+# Runtime Options
 
+Snmpcollector has an embedded online device state and data measurement viewer, which help us to monitor how data has been gathered for each device.
+On the device list you will see if device is active ![devactive](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/active_button.JPG) or have been stoped ![devnotactive](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/desactived_button.JPG) by the administrator. You can also see if there is any connectivity problems ![notconnected](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/notConnected_button.JPG)
+
+![Device List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_list.jpg)
+
+On the eye icon you will see both state and number of measurements/metrics configured on that device 
+
+![Device Basic Stats](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_list_host_info.jpg)
+
+## system description
+
+![Host Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_info_operations.jpg)
+
+## measurement online data
+
+![Meas Online data](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_measurement_data_explorer.jpg)
+
+![Meas Detailed Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_data_tooltip_detail.jpg)
 
