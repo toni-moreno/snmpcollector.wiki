@@ -11,10 +11,10 @@ These are the features for the snmp agent and the webui embedded tool
 ### SNMP Agent Features
 
 * SNMP versions 1, 2/2c, 3
-* Support for gather any SNMP (ASN.1) data type.
-* Support for pre-process incremental counters to difference or/and rate conversion
-* Support for pre-process gathered STRINGS to get any sub-string as integer
-* Support for Online Post Process data from previously gathered data 
+* Support for gather any SNMP (SMI) data type.
+* Support for cooked counters , can compute increments and/or rate conversion
+* Support for cooked STRINGS to get any sub-string as integer
+* Support for cooked Process data from previously gathered data (these are the supported [expressions](https://github.com/Knetic/govaluate#what-operators-and-types-does-this-support) )
 * Gather of SNMP Scalar an Tabular values.
 * Support for filtering table rows, based on snmp data conditions (OIDConditions)
 * Support for table row filtering,based on fixed rules (fileConditions) --compatibility with influxsnmp tool--
@@ -28,11 +28,20 @@ These are the features for the snmp agent and the webui embedded tool
 
 * Complete configuration Interface for all objects
 * Snmp web console as snmpget/snmpwalk replacement
-* Automatic snmp conectivity check
+* Automatic snmp connectivity check
 * Online Runtime data viewer for all gathered metrics.
 * Online Configuration reload
 * Online device activation/deactivation , and log 
 * REST API support
+
+### What to expect on version 1.0
+
+* Automatic OID lookup and form completion from MIB database
+* Export/Import Configurations
+* File Filter configuration from WebUI and stored in DB
+* New Metric OIDCondition Counter
+* New Metric String to number MAP
+* New combined filters 
 
 # Installation and Setup
 
