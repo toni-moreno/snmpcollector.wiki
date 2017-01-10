@@ -232,6 +232,7 @@ GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group 
 IndexOID| (only required for SNMP Table based data) The OID will be queried to get row Tag Values of the table.
 TagOID|(only required for SNMP indirect Tag based data) the OID will be queried to get TAG value names from other table.
 IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
+IndexTAGFormat|(only required for SNMP Table based data) enable custom format for TAGS based on parameters from values and indexes from IndexOID ( parameters as $IDX1 and $VAL1) or TagOID when measurement is defined as indirect indexes defined ( parameters $IDX2 and $VAL2). <br/> Default format is $VAL1 for direct indexed tables and $VAL2 for indirect indexed.<br/> example: `[$IDX1]-$VAL1` will be sent as tag a "[2]-eth2"   
 IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
 Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>always send:</strong>in this mode the vale gathered for  this Metric by the agent will be sent to the output db</li><li><strong>never send:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li><ul>      
 
