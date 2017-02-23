@@ -44,29 +44,42 @@ ciscoMemoryPool_utilization_percent | (ciscoMemoryPoolUsed/ciscoMemoryPoolFree+c
 
 ## 1. Configuring Metrics
 Once we have defined our metrics its time to configure them on our SNMPCollector Instance:
-### 1.1 Configure Basic metrics 
 - Click on SNMP Metric menu
 - Click `+New`button. The metric form will show up.
 - Complete the metric form according to its defintion on MIB.
 
+
 _Notes:_
-- On `CounterNN` metric type you can define `COUNTERNN` as DataSrcType, wich computes the difference between iterations. It only works with really counter behaivour. 
+- On `Counter32/64` metric type you can define `COUNTER32/64` as DataSrcType, which computes the difference between iterations. It only works with really counter behaivour. 
 - `IsTag` option allows to set the value as tag. The tag key will be defined as `Field Name`
 - `GetRate` option only works when `COUNTERNN` as DataSrcType. It divides the result of the computed difference by the elapsed time between polls.
+- Remember that you can always test your OIDs on SNMP Console from our pre-added SNMP Device
 
-ID | Field Name | IsTag | DataSrcType | Base OID/Extradata | GetRate | Scale | Shift | Description
----|----------- | ----------- | ----- | ------------------ | ------- | ----- | ----- | -----------
-ifHCInOctets | ifHCInOctets | false | COUNTER64 | true 
-ifHCOutOctets | ifHCOutOctets | false | COUNTER64 | true
-ifHighSpeed | ifHighSpeed | false | Gauge32| true
-ifAlias | ifAlias | true | OCTETSTRNG | --
-ciscoMemoryPoolUsed | memUsed | false | Gauge32 | -- | ciscoMemoryPoolName
-ciscoMemoryPoolFree | memFree | false | Gauge32 | -- | ciscoMemoryPoolName
-cpmCPUTotal1minRev | cpuUsed  | false | Gauge32 | -- | cpmCPUTotalPhysicalIndex (depending on model)
+_Recomendations:_
+- In order to identify all your components IDs, we recommend you to set some prefix when you are configuring them. This will allow to find faster and set up devices easier. In this example, if.* Metrics are coming from a MIB that can be shared for more than one device type. For the CPU/Mem metrics, we will use the prefix `Cisco_Catalyst`
 
+### 1.1 Configure Basic metrics 
 
+ID | Field Name | IsTag | DataSrcType | GetRate | Base OID/Extradata | Scale | Shift | 
+---|----------- | ----------- | ----- | ------------------ | ------- | ----- | ----- |
+ifHCInOctets | ifHCInOctets | false | COUNTER64 | true | .1.3.6.1.2.1.31.1.1.1.6 | 0 | 0
+ifHCOutOctets | ifHCOutOctets | false | COUNTER64 | true | .1.3.6.1.2.1.31.1.1.1.10 | 0 | 0
+ifHighSpeed | ifHighSpeed | false | Gauge32| true | .1.3.6.1.2.1.31.1.1.1.15 | 0 | 0
+ifAlias | ifAlias | true | OCTETSTRNG | -- | .1.3.6.1.2.1.31.1.1.1.18 | 0 | 0
+Cisco_Catalyst_ciscoMemoryPoolUsed | memUsed | false | Gauge32 | -- | .1.3.6.1.4.1.9.9.48.1.1.1.5 | 0 | 0
+Cisco_Catalyst_ciscoMemoryPoolFree | memFree | false | Gauge32 | -- | .1.3.6.1.4.1.9.9.48.1.1.1.6 | 0 | 0
+Cisco_Catalyst_cpmCPUTotal1minRev | cpuUsed  | false | Gauge32 | -- | .1.3.6.1.4.1.9.9.109.1.1.1.1.7 | 0 | 0
 
-NOTE: Remember that you can always test your OIDs on SNMP Console from our pre-added SNMP Device
+Once you get all your basic metrics, it is time to configure the extended ones:
+
+### 1.2 Configure Extended metrics 
+
+ID | Field Name | IsTag | DataSrcType | GetRate | Base OID/Extradata | Scale | Shift | 
+---|----------- | ----------- | ----- | ------------------ | ------- | ----- | ----- |
+InputUtilization| InputUtilization | false | STRINGEVAL | -- | (ifHCInOctets/ifHighSpeed) * 800 | 0 | 0 
+OutputUtilization | OutputUtilization | false | STRINGEVAL | -- | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | 0 | 0
+Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL | -- |(ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | 0 | 0
+
 
 ### 2. Configuring  Measurements
 
