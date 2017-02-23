@@ -1,0 +1,83 @@
+# Example: Configuring Cisco Catalyst
+
+This example will show up how to configure a Cisco Catalyst on snmpcollector
+
+## 0. Prerequisites : What and from we are going to collect our data?
+
+### 0.1 SNMP Device model
+In order to select the correct metrics for our device, we must check first what model it is.
+If you don't know the model, you can pre-add the device on SNMP Device Component and do a test connection. To do that:
+- Click on SNMP Device menu
+- A table with configured devices will show up. Press "New" button or edit an existing one to access to the configuration form.
+- Fill the device with the basic connection information
+- If everything is OK, you will be able to do a "Test Connection". This button will show up a console with System information  of the Device. 
+
+### 0.2 Select metrics to collect data
+
+The first step is selecting what metrics we want to collect. For this we can check for Cisco docs and defined MIBs like:
+http://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-1/user/guide/pi_ug/mon-pol-thresh.html
+http://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/15215-collect-cpu-util-snmp.pdf
+
+In this example, we are going to collect the following metrics to provide basic interface and performance status of our switch.
+
+- **Basic Metrics**
+
+Metric Name | MIB | OID | Indexed 
+----------------|---------------- | ---------------- | ---------------- 
+ifHCInOctets | IF-MIB | .1.3.6.1.2.1.31.1.1.1.6 | ifName 
+ifHCOutOctets | IF-MIB | .1.3.6.1.2.1.31.1.1.1.10 | ifName
+ifHighSpeed | IF-MIB | .1.3.6.1.2.1.31.1.1.1.15 | ifName
+ifAlias | IF-MIB | .1.3.6.1.2.1.31.1.1.1.18 | ifName
+ciscoMemoryPoolUsed | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.48.1.1.1.5 | ciscoMemoryPoolName
+ciscoMemoryPoolFree | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.48.1.1.1.6 | ciscoMemoryPoolName
+cpmCPUTotal1minRev | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.109.1.1.1.1.7 | cpmCPUTotalPhysicalIndex (depending on model)
+
+In order to give more generic information, we will define the following extended metrics. On the next point we will see how to configure them.
+
+- **Extended Metrics**
+
+Metric Name | Formula | Indexed 
+----------------|---------------- | ----------------
+InputUtilization| (ifHCInOctets/ifHighSpeed) * 800 |  | ifName 
+OutputUtilization | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | .1.3.6.1.2.1.31.1.1.1.10 | ifName
+ciscoMemoryPool_utilization_percent | (ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | .1.3.6.1.2.1.31.1.1.1.15 | ifName
+
+## 1. Configuring Metrics
+Once we have defined our metrics its time to configure them on our SNMPCollector Instance:
+### 1.1 Configure Basic metrics 
+- Click on SNMP Metric menu
+- Click `+New`button. The metric form will show up.
+- Complete the metric form according to its defintion on MIB.
+
+_Notes:_
+- On `CounterNN` metric type you can define `COUNTERNN` as DataSrcType, wich computes the difference between iterations. It only works with really counter behaivour. 
+- `IsTag` option allows to set the value as tag. The tag key will be defined as `Field Name`
+- `GetRate` option only works when `COUNTERNN` as DataSrcType. It divides the result of the computed difference by the elapsed time between polls.
+
+ID | Field Name | IsTag | DataSrcType | Base OID/Extradata | GetRate | Scale | Shift | Description
+---|----------- | ----------- | ----- | ------------------ | ------- | ----- | ----- | -----------
+ifHCInOctets | ifHCInOctets | false | COUNTER64 | true 
+ifHCOutOctets | ifHCOutOctets | false | COUNTER64 | true
+ifHighSpeed | ifHighSpeed | false | Gauge32| true
+ifAlias | ifAlias | true | OCTETSTRNG | --
+ciscoMemoryPoolUsed | memUsed | false | Gauge32 | -- | ciscoMemoryPoolName
+ciscoMemoryPoolFree | memFree | false | Gauge32 | -- | ciscoMemoryPoolName
+cpmCPUTotal1minRev | cpuUsed  | false | Gauge32 | -- | cpmCPUTotalPhysicalIndex (depending on model)
+
+
+
+NOTE: Remember that you can always test your OIDs on SNMP Console from our pre-added SNMP Device
+
+### 2. Configuring  Measurements
+
+### 3. Configuring Measurement Groups
+
+### 4. Configure OID Conditions
+
+### 5. Configure Measurement Filters
+
+### 5. Configure SNMP Device
+
+### 6. Reload configuration
+
+### 7. Check your results!
