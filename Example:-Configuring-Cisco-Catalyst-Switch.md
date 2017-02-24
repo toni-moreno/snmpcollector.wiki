@@ -1,4 +1,4 @@
-# Example: Configuring Cisco Catalyst
+# Example: Configuring Cisco Catalyst with basic metrics
 
 This example will show up how to configure a Cisco Catalyst on snmpcollector
 
@@ -7,7 +7,7 @@ This example will show up how to configure a Cisco Catalyst on snmpcollector
 ### 0.1 SNMP Device model
 In order to select the correct metrics for our device, we must check first what model it is.
 If you don't know the model, you can pre-add the device on SNMP Device Component and do a test connection. To do that:
-- Click on SNMP Device menu
+- Click on `SNMP Device` menu item
 - A table with configured devices will show up. Press "New" button or edit an existing one to access to the configuration form.
 - Fill the device with the basic connection information
 - If everything is OK, you will be able to do a "Test Connection". This button will show up a console with System information  of the Device. 
@@ -52,9 +52,8 @@ ciscoMemoryPool_utilization_percent | (ciscoMemoryPoolUsed/ciscoMemoryPoolFree+c
 
 ## 1. Configuring Metrics
 Once we have defined our metrics its time to configure them on our SNMPCollector Instance:
-- Click on SNMP Metric menu
-- Click `+New`button. The metric form will show up.
-- Complete the metric form according to its defintion on MIB.
+- Click on `SNMP Metric` menu item
+- Click `+New` button. The metric form will show up.
 
 _Notes:_
 - On `Counter32/64` metric type you can define `COUNTER32/64` as DataSrcType, which computes the difference between iterations. It only works with really counter behaivour. 
@@ -97,15 +96,20 @@ Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL 
 
 ## 2. Configuring  Measurements
 
-Once we have our metrics configured, its time to define where and how we want to store them in InfluxDB data structure: measurements. In order to decrease filtering and indexing time you can use those following rules:
+Once we have our metrics configured, its time to define where and how we want to store them in InfluxDB data structure: measurements. 
 
+_Recomendations:_
 - If a collection of metrics are defined with the same index OID, try to set up them on the same measurement. This will reduce the number of walks to create the indexes and filterings rules.
 - Try to define the measurement name with a easy identifier to make configuring the devices easier for you.
 - If you are going to define metrics with 'nonZero' report, remember that if the metric is not already defined on InfluxDB you won't be able to query it. We recommend you to create the metrics for few minutes and then change the report status to desired `nonZero`.
 
+To create a measurement:
+- Click on Measurement menu item
+- Click `+New` button. The measurement form will show up.
+
 ### 2.1 ifMIB Measurement
 
-The following metrics have the same indexed and are coming from the same MIB, so we define a measurement with basic + extended metrics.
+The following metrics have the same index on the table and are coming from the same MIB, so we create a new measurement with ifMIB basic + extended metrics.
 
 In our example, we are only interested of computed metrics, so, we need set the right report status of each one:
 <dd>:no_entry_sign:-ifHCInOctets</dd>
@@ -187,8 +191,6 @@ i.e: Tag set : `CPU Module 1 - 8`
 
 With all cases checked, we can finally add our measurement:
 
-__Cisco CPU Measurement__
-
 ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index as Value | Metric Fields
 ---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
 Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .1.3.6.1.4.1.9.9.109.1.1.1.1.2 | .1.3.6.1.2.1.47.1.1.1.1.7 | physIndex| $VAL2-$IDX1 | false | _#BASICS_:<ul><li>Cisco_Catalyst_cpmCPUTotal1minRev</li></ul>
@@ -201,8 +203,8 @@ Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .
 
 Now, its time to create a template for all Cisco Catalyst switches!
 
-- Click on Measurement Group from menu
-- Press "New" button or edit an existing one to access to the configuration form.
+- Click on `Measurement` Group from menu item
+- Press `+New` button or edit an existing one to access to the configuration form.
 
 Measurement Groups is a virtual group of measurements, it allows to have different templates in order to configure devices on a really easy way!
 
@@ -228,6 +230,9 @@ In our example we will work with the following requirements:
 So the result would be translated as: we only want those that comply with the following `(1) && (2)`
 
 To do that, we need to create a total of three OID conditions, lets configure all:
+
+- Click on `OID Condtions` item on menu
+- Click `+New` button. The measurement form will show up.
 
 ### 4.1 Interfaces with UP status condition
 
@@ -292,8 +297,8 @@ In our case, we need to create the filter in our ifMIB measurement to only get t
 
 To to that, lets create a Measurement Filter:
 
-- Click on Measurement Filters menu
-- Click `+New`button. The filter form will show up.
+- Click on `Measurement Filters` menu
+- Click `+New` button. The filter form will show up.
 
 Lets fill our Measurement filter.
 
@@ -331,7 +336,7 @@ myCisco_Catalyst | .... | Cisco_Catalyst_Template_Basic | Cisco_ifMIB_UP_ETH
 
 
 ## 7. Reload configuration
-In order to reload configuration you must click on the menu item "Reload Config". Once the SNMP Collector receives the signal it will try to reload all configuration, during that process you won't be able to navigate until the process is finished. 
+In order to reload configuration you must click on the menu item `Reload Config`. Once the SNMP Collector will receive the signal and it will try to reload all configuration. During that process you won't be able to navigate until the process is finished. 
 
 
 ## 8. Check your results!
