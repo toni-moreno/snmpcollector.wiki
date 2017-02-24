@@ -15,8 +15,8 @@ If you don't know the model, you can pre-add the device on SNMP Device Component
 ### 0.2 Select metrics to collect data
 
 The first step is selecting what metrics we want to collect. For this we can check for Cisco docs and defined MIBs like:
-http://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-1/user/guide/pi_ug/mon-pol-thresh.html
-http://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/15215-collect-cpu-util-snmp.pdf
+- [Cisco Doc] (http://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-1/user/guide/pi_ug/mon-pol-thresh.html)
+- [Cisco Example] (http://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/15215-collect-cpu-util-snmp.pdf)
 
 In this example, we are going to collect the following metrics to provide basic interface and performance status of our switch.
 
@@ -47,7 +47,6 @@ Once we have defined our metrics its time to configure them on our SNMPCollector
 - Click on SNMP Metric menu
 - Click `+New`button. The metric form will show up.
 - Complete the metric form according to its defintion on MIB.
-
 
 _Notes:_
 - On `Counter32/64` metric type you can define `COUNTER32/64` as DataSrcType, which computes the difference between iterations. It only works with really counter behaivour. 
@@ -80,8 +79,36 @@ InputUtilization| InputUtilization | false | STRINGEVAL | -- | (ifHCInOctets/ifH
 OutputUtilization | OutputUtilization | false | STRINGEVAL | -- | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | 0 | 0
 Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL | -- |(ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | 0 | 0
 
-
 ### 2. Configuring  Measurements
+
+Once we have our metrics configured, its time to define where and how we want to store them in InfluxDB data structure: measurements. In order to decrease filtering and indexing time you can use those following rules:
+
+- If a collection of metrics are defined with the same index OID, try to set up them on the same measurement. This will reduce the number of walks to create the indexes and filterings rules.
+- Try to define the measurement name with a easy identifier to make configuring the devices easier for you.
+- If you are going to define metrics with 'nonZero' report, remember that if the metric is not already defined on InfluxDB you won't be able to query it. We recommend you to create the metrics for few minutes and then change the report status to desired `nonZero`.
+
+The following metrics have the same indexed and are coming from the same MIB, so we define a measurement with basic + extended metrics.
+
+In our example, we are only interested of computed metrics, so, we need set the right report status of each one:
+<dd>:no_entry_sign:-ifHCInOctets</dd>
+<dd>:no_entry_sign:-ifHCOutOctets</dd>
+<dd>:no_entry_sign:-ifHighSpeed</dd>
+<dd>:no_entry_sign:-ifAlias</dd>
+<dd>:white_check_mark:-InputUtilization</dd>
+<dd>:white_check_mark:-OutputUtilization</dd>
+<br>
+_Notes_:
+
+- As the defined extended metrics are computed, we need to set up all the needed metrics on the same measurement.
+
+We define the Cisco_ifMIB_Basics measurement which will group all metrics. Remember that they are indexed with the name of the interfaces, so we need to set up like this:
+
+ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index as Value | Metric Fields
+---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
+Cisco_ifMIB_Basics | cisco_ifMib_basics | indexed | .1.3.6.1.2.1.2.2.1.2 | -- | portName | -- | false | _#BASICS_:<ul><li>ifHCInOctets</span></li><li>ifHCOutOctets</li> <li>ifHighSpeed</li><li>ifAlias</li></ul>_#EXTENDED_:<ul><li>InputUtilization</li><li>OutputUtilization</li></ul>
+
+
+
 
 ### 3. Configuring Measurement Groups
 
