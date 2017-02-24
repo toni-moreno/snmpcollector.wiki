@@ -270,7 +270,7 @@ ID | Is Multiple | OID | CondType | CondValue
 ifType_ETH | false | .1.3.6.1.2.1.2.2.1.3 | neq | 6
 
 <p align="center">
-  :information_source: ifOperStatus_UP OID Condition configuration
+  :information_source: ifType_ETH OID Condition configuration
 </p>
 ### 4.3 Mutiple OID Condition: UP && ETH
 
@@ -279,6 +279,9 @@ In order to apply a multiple condition we need to activate the configuration fla
 ID | Is Multiple | OID Condition | CondType | CondValue
 ---|------------ | --- | -------- | ---------
 interfaces_ETH_UP | true| ifOperStatus_UP && ifType_ETH | neq | 6
+<p align="center">
+  :information_source: interfaces_ETH_UP Multiple Condition configuration
+</p>
 
 ### 5. Configure Measurement Filters
 
@@ -296,6 +299,10 @@ Lets fill our Measurement filter.
 ID | Measurements | Filter Type | OID Condition
 ---|------------- | ----------- | ------------- 
 Cisco_ifMIB_UP_ETH | Cisco_ifMIB_Basics  | OID Condition  | interfaces_ETH_UP  | 6
+
+<p align="center">
+  :information_source: Cisco_ifMIB_UP_ETH Measurement Filter configuration
+</p>
 
 
 ### 5. Configure SNMP Device
@@ -316,6 +323,11 @@ _Note_:
 ID | ConnectionData | Measurement Groups | Measurement Filters
 ---|------------- | ----------- | ------------- 
 myCisco_Catalyst | .... | Cisco_Catalyst_Template_Basic | Cisco_ifMIB_UP_ETH
+
+<p align="center">
+  :information_source: Cisco SNMP Device configuration
+</p>
+
 
 ### 6. Reload configuration
 In order to reload configuration you must click on the menu item "Reload Config". Once the SNMP Collector receives the signal it will try to reload all configuration, during that process you won't be able to navigate until the process is finished. 
