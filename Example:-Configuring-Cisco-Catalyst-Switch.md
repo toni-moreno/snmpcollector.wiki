@@ -95,7 +95,7 @@ Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL 
   :information_source: SNMP Extended Metrics configuration
 </p>
 
-### 2. Configuring  Measurements
+## 2. Configuring  Measurements
 
 Once we have our metrics configured, its time to define where and how we want to store them in InfluxDB data structure: measurements. In order to decrease filtering and indexing time you can use those following rules:
 
@@ -197,7 +197,7 @@ Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .
   :information_source: Cisco CPU Measurement configuration
 </p>
 
-### 3. Configuring Measurement Groups
+## 3. Configuring Measurement Groups
 
 Now, its time to create a template for all of our Cisco switches! To do that,  lets create a new Measurement Group:
 
@@ -216,7 +216,7 @@ Cisco_Catalyst_Template_Basic | <ul><li>Cisco_ifMIB_Basics</li><li>Cisco_Catalys
   :information_source: Cisco_Catalyst_Template Measurement Group configuration
 </p>
 
-### 4. Configure OID Conditions
+## 4. Configure OID Conditions
 
 On this point we are now able to poll all data configured in our metrics, but sometimes we want to filter what do we want to store! Its time to create some OIDs Conditions!
 
@@ -283,7 +283,7 @@ interfaces_ETH_UP | true| ifOperStatus_UP && ifType_ETH | neq | 6
   :information_source: interfaces_ETH_UP Multiple Condition configuration
 </p>
 
-### 5. Configure Measurement Filters
+## 5. Configure Measurement Filters
 
 Once we have our OID Conditions configured, lets put them on a Measurement Filter. The measurement filter is applied on measurement with Indexed/Tag OIDs.
 
@@ -305,7 +305,7 @@ Cisco_ifMIB_UP_ETH | Cisco_ifMIB_Basics  | OID Condition  | interfaces_ETH_UP  |
 </p>
 
 
-### 5. Configure SNMP Device
+## 6. Configure SNMP Device
 
 Lets do a check what we have done until now:
 
@@ -329,11 +329,11 @@ myCisco_Catalyst | .... | Cisco_Catalyst_Template_Basic | Cisco_ifMIB_UP_ETH
 </p>
 
 
-### 6. Reload configuration
+## 7. Reload configuration
 In order to reload configuration you must click on the menu item "Reload Config". Once the SNMP Collector receives the signal it will try to reload all configuration, during that process you won't be able to navigate until the process is finished. 
 
 
-### 7. Check your results!
+## 8. Check your results!
 
 See what are you collecting from the Runtime component!
 - Click on `Runtime` menu item
