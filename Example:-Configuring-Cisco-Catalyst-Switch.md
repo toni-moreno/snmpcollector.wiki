@@ -87,6 +87,8 @@ Once we have our metrics configured, its time to define where and how we want to
 - Try to define the measurement name with a easy identifier to make configuring the devices easier for you.
 - If you are going to define metrics with 'nonZero' report, remember that if the metric is not already defined on InfluxDB you won't be able to query it. We recommend you to create the metrics for few minutes and then change the report status to desired `nonZero`.
 
+### 2.1 ifMIB Measurement
+
 The following metrics have the same indexed and are coming from the same MIB, so we define a measurement with basic + extended metrics.
 
 In our example, we are only interested of computed metrics, so, we need set the right report status of each one:
@@ -99,7 +101,7 @@ In our example, we are only interested of computed metrics, so, we need set the 
 <br>
 _Notes_:
 
-- As the defined extended metrics are computed, we need to set up all the needed metrics on the same measurement.
+- As the defined extended metrics are computed, we need to add relational needed metrics on the same measurement.
 
 We define the Cisco_ifMIB_Basics measurement which will group all metrics. Remember that they are indexed with the name of the interfaces, so we need to set up like this:
 
@@ -107,7 +109,51 @@ ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index
 ---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
 Cisco_ifMIB_Basics | cisco_ifMib_basics | indexed | .1.3.6.1.2.1.2.2.1.2 | -- | portName | -- | false | _#BASICS_:<ul><li>ifHCInOctets</span></li><li>ifHCOutOctets</li> <li>ifHighSpeed</li><li>ifAlias</li></ul>_#EXTENDED_:<ul><li>InputUtilization</li><li>OutputUtilization</li></ul>
 
+### 2.2 Cisco Memory Measurement
 
+Let's configure the Cisco Memory measurement. As we did on the ifMIB metrics, we need to have clear what metrics are we going to send. In our case, we are interested on send only the % usage of the Memory, so:
+
+<dd>:no_entry_sign:-Cisco_Catalyst_ciscoMemoryPoolUsed </dd>
+<dd>:no_entry_sign:-Cisco_Catalyst_ciscoMemoryPoolFree </dd>
+<dd>:white_check_mark:-Cisco_ciscoMemoryPool_utilization_percent </dd>
+<br/>
+
+So we  create the new Measurement with the following configuration:
+
+ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index as Value | Metric Fields
+---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
+Cisco_Catalyst_ciscoMemoryPool | cisco_catalyst_ciscoMemoryPool | indexed | .1.3.6.1.4.1.9.9.48.1.1.1.2 | -- | memIndex | -- | false | _#BASICS_:<ul><li>Cisco_Catalyst_ciscoMemoryPoolUsed</li><li>Cisco_Catalyst_ciscoMemoryPoolFree</li></ul>_#EXTENDED_:<ul><li>Cisco_ciscoMemoryPool_utilization_percent</li></ul>
+
+### 2.3 Cisco CPU Measurement
+
+Our last measurement: Cisco CPU. This OID is indexed by a double index:
+
+In order to identify the physical entity to which these values correspond, we must poll the following MIB Object : cpmCPUTotalPhysicalIndex:
+
+MIB Object | OID | Description
+-----------| --- | -----------
+cpmCPUTotalPhysicalIndex | 1.3.6.1.4.1.9.9.109.1.1.1.1.2 | Returns the index assigned on entPhysicalName
+
+With those values we can get the assigned name of each CPU Module from the following OID:
+
+MIB Object | OID | Description
+-----------| --- | -----------
+entPhysicalName | 1.3.6.1.2.1.47.1.1.1.1.7 | Returns the name of each CPU Module
+
+Once we get our double indexed resolved we can configure our measurement... but before that, we must check out what would happen if the CPU Module are set up with the same name? The SNMPCollector will create 2 points with the same tag/field set, so it will only send 1 value!
+
+In order to solve that, we can add an `Index Tag Format`. The SNMP Collector generates the following vars each time it does an Indexing operation:
+
+- `IndexOID` returns `$IDX1` and `$VAL1`
+- `Tag OID` returns `$IDX2` and `$VAL2`
+
+So to distinguish some CPU with the same name we must set up the `Index Tag Format` with `$VAL2 - $IDX1`. i.e: `CPU Module 1 - 8` on `$VAL2 = CPU Module` is the result of the entPhysicalName poll and `$IDX1 = 8` is the index of entry table.
+
+With all cases checked, we can finally add our measurement:
+
+ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index as Value | Metric Fields
+---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
+Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .1.3.6.1.4.1.9.9.109.1.1.1.1.2 | .1.3.6.1.2.1.47.1.1.1.1.7 | physIndex| $VAL2-$IDX1 | false | _#BASICS_:<ul><li>Cisco_Catalyst_cpmCPUTotal1minRev /li></ul>
 
 
 ### 3. Configuring Measurement Groups
