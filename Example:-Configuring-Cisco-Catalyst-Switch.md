@@ -197,16 +197,16 @@ Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .
   :information_source: Cisco CPU Measurement configuration
 </p>
 
-## 3. Configuring Measurement Groups
+## 3. Configure Measurement Groups
 
-Now, its time to create a template for all of our Cisco switches! To do that,  lets create a new Measurement Group:
+Now, its time to create a template for all Cisco Catalyst switches!
 
 - Click on Measurement Group from menu
 - Press "New" button or edit an existing one to access to the configuration form.
 
-Measuremt groups is a virtual representation of collections of measurement, it allows the user have different templates in order to configure devices easier and faster.
+Measurement Groups is a virtual group of measurements, it allows to have different templates in order to configure devices on a really easy way!
 
-We don't have to  do any especial here, only set up the ID and select the different measurement that are going to be part of our template:
+We don't have to  do any especial here, we only must to set up the ID and select the different measurement that are going to be part of our template:
 
 ID | Name 
 ---|------
@@ -218,7 +218,8 @@ Cisco_Catalyst_Template_Basic | <ul><li>Cisco_ifMIB_Basics</li><li>Cisco_Catalys
 
 ## 4. Configure OID Conditions
 
-On this point we are now able to poll all data configured in our metrics, but sometimes we want to filter what do we want to store! Its time to create some OIDs Conditions!
+On this point we are now able to poll all data configured in our metrics. But lets do something more complex!
+Lets filter what do we want to send, it is time to create some OIDs Conditions!
 
 In our example we will work with the following requirements:
 - (1) We only want the interfaces with UP state
