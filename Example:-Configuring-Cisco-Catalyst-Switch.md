@@ -32,6 +32,10 @@ ciscoMemoryPoolUsed | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.48.1.1.1.5 | cisc
 ciscoMemoryPoolFree | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.48.1.1.1.6 | ciscoMemoryPoolName
 cpmCPUTotal1minRev | CISCO-MEMORY-POOL-MIB | .1.3.6.1.4.1.9.9.109.1.1.1.1.7 | cpmCPUTotalPhysicalIndex (depending on model)
 
+<p align="center">
+   :information_source: Basic Metrics table
+</p>
+
 In order to give more generic information, we will define the following extended metrics. On the next point we will see how to configure them.
 
 - **Extended Metrics**
@@ -41,6 +45,10 @@ Metric Name | Formula | Indexed
 InputUtilization| (ifHCInOctets/ifHighSpeed) * 800 |  | ifName 
 OutputUtilization | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | .1.3.6.1.2.1.31.1.1.1.10 | ifName
 ciscoMemoryPool_utilization_percent | (ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | .1.3.6.1.2.1.31.1.1.1.15 | ifName
+
+<p align="center">
+  :information_source: Extended Metric table
+</p>
 
 ## 1. Configuring Metrics
 Once we have defined our metrics its time to configure them on our SNMPCollector Instance:
@@ -69,6 +77,10 @@ Cisco_Catalyst_ciscoMemoryPoolUsed | memUsed | false | Gauge32 | -- | .1.3.6.1.4
 Cisco_Catalyst_ciscoMemoryPoolFree | memFree | false | Gauge32 | -- | .1.3.6.1.4.1.9.9.48.1.1.1.6 | 0 | 0
 Cisco_Catalyst_cpmCPUTotal1minRev | cpuUsed  | false | Gauge32 | -- | .1.3.6.1.4.1.9.9.109.1.1.1.1.7 | 0 | 0
 
+<p align="center">
+  :information_source: SNMP Basic Metrics configuration
+</p>
+
 Once you get all your basic metrics, it is time to configure the extended ones:
 
 ### 1.2 Configure Extended metrics 
@@ -78,6 +90,10 @@ ID | Field Name | IsTag | DataSrcType | GetRate | Base OID/Extradata | Scale | S
 InputUtilization| InputUtilization | false | STRINGEVAL | -- | (ifHCInOctets/ifHighSpeed) * 800 | 0 | 0 
 OutputUtilization | OutputUtilization | false | STRINGEVAL | -- | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | 0 | 0
 Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL | -- |(ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | 0 | 0
+
+<p align="center">
+  :information_source: SNMP Extended Metrics configuration
+</p>
 
 ### 2. Configuring  Measurements
 
@@ -109,6 +125,10 @@ ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index
 ---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
 Cisco_ifMIB_Basics | cisco_ifMib_basics | indexed | .1.3.6.1.2.1.2.2.1.2 | -- | portName | -- | false | _#BASICS_:<ul><li>ifHCInOctets</span></li><li>ifHCOutOctets</li> <li>ifHighSpeed</li><li>ifAlias</li></ul>_#EXTENDED_:<ul><li>InputUtilization</li><li>OutputUtilization</li></ul>
 
+<p align="center">
+  :information_source: ifMIB Measurement configuration
+</p>
+
 ### 2.2 Cisco Memory Measurement
 
 Let's configure the Cisco Memory measurement. As we did on the ifMIB metrics, we need to have clear what metrics are we going to send. In our case, we are interested on send only the % usage of the Memory, so:
@@ -124,6 +144,11 @@ ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index
 ---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
 Cisco_Catalyst_ciscoMemoryPool | cisco_catalyst_ciscoMemoryPool | indexed | .1.3.6.1.4.1.9.9.48.1.1.1.2 | -- | memIndex | -- | false | _#BASICS_:<ul><li>Cisco_Catalyst_ciscoMemoryPoolUsed</li><li>Cisco_Catalyst_ciscoMemoryPoolFree</li></ul>_#EXTENDED_:<ul><li>Cisco_ciscoMemoryPool_utilization_percent</li></ul>
 
+<p align="center">
+  :information_source: Cisco Memory Measurement configuration
+</p>
+
+
 ### 2.3 Cisco CPU Measurement
 
 Our last measurement: Cisco CPU. This OID is indexed by a double index:
@@ -134,11 +159,18 @@ MIB Object | OID | Description
 -----------| --- | -----------
 cpmCPUTotalPhysicalIndex | 1.3.6.1.4.1.9.9.109.1.1.1.1.2 | Returns the index assigned on entPhysicalName
 
+<p align="center">
+  :information_source: cpmCPUTotalPhysicalIndex MIB Object
+</p>
 With those values we can get the assigned name of each CPU Module from the following OID:
 
 MIB Object | OID | Description
 -----------| --- | -----------
 entPhysicalName | 1.3.6.1.2.1.47.1.1.1.1.7 | Returns the name of each CPU Module
+
+<p align="center">
+  :information_source: entPhysicialName MIB Object
+</p>
 
 Once we get our double indexed resolved we can configure our measurement... but before that, we must check out what would happen if the CPU Module are set up with the same name? The SNMPCollector will create 2 points with the same tag/field set, so it will only send 1 value!
 
@@ -147,23 +179,160 @@ In order to solve that, we can add an `Index Tag Format`. The SNMP Collector gen
 - `IndexOID` returns `$IDX1` and `$VAL1`
 - `Tag OID` returns `$IDX2` and `$VAL2`
 
-So to distinguish some CPU with the same name we must set up the `Index Tag Format` with `$VAL2 - $IDX1`. i.e: `CPU Module 1 - 8` on `$VAL2 = CPU Module` is the result of the entPhysicalName poll and `$IDX1 = 8` is the index of entry table.
+So to distinguish some CPU with the same name we must set up the `Index Tag Format` with `$VAL2 - $IDX1`.
+
+i.e: Tag set : `CPU Module 1 - 8`
+- `$VAL2 = CPU Module 1` is the result of the entPhysicalName poll
+- `$IDX1 = 8` is the index of entry table.
 
 With all cases checked, we can finally add our measurement:
 
+__Cisco CPU Measurement__
+
 ID | Name | GetMode | Index OID | Tag OID | Index Tag | Index Tag Format | Index as Value | Metric Fields
 ---|------| ------- | --------- | --------| --------- | ---------------- | -------------- | ------------ |
-Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .1.3.6.1.4.1.9.9.109.1.1.1.1.2 | .1.3.6.1.2.1.47.1.1.1.1.7 | physIndex| $VAL2-$IDX1 | false | _#BASICS_:<ul><li>Cisco_Catalyst_cpmCPUTotal1minRev /li></ul>
+Cisco_Catalyst_CiscoProcessMIB | cisco_catalyst_ciscoProcessMib | indexed_it | .1.3.6.1.4.1.9.9.109.1.1.1.1.2 | .1.3.6.1.2.1.47.1.1.1.1.7 | physIndex| $VAL2-$IDX1 | false | _#BASICS_:<ul><li>Cisco_Catalyst_cpmCPUTotal1minRev</li></ul>
 
+<p align="center">
+  :information_source: Cisco CPU Measurement configuration
+</p>
 
 ### 3. Configuring Measurement Groups
 
+Now, its time to create a template for all of our Cisco switches! To do that,  lets create a new Measurement Group:
+
+- Click on Measurement Group from menu
+- Press "New" button or edit an existing one to access to the configuration form.
+
+Measuremt groups is a virtual representation of collections of measurement, it allows the user have different templates in order to configure devices easier and faster.
+
+We don't have to  do any especial here, only set up the ID and select the different measurement that are going to be part of our template:
+
+ID | Name 
+---|------
+Cisco_Catalyst_Template_Basic | <ul><li>Cisco_ifMIB_Basics</li><li>Cisco_Catalyst_ciscoMemoryPool</li><li>Cisco_Catalyst_CiscoProcessMIB </li></ul>
+
+<p align="center">
+  :information_source: Cisco_Catalyst_Template Measurement Group configuration
+</p>
+
 ### 4. Configure OID Conditions
+
+On this point we are now able to poll all data configured in our metrics, but sometimes we want to filter what do we want to store! Its time to create some OIDs Conditions!
+
+In our example we will work with the following requirements:
+- (1) We only want the interfaces with UP state
+- (2) We only want the physical Eth interfaces
+
+So the result would be translated as: we only want those that comply with the following `(1) && (2)`
+
+To do that, we need to create a total of three OID conditions, lets configure all:
+
+### 4.1 Interfaces with UP status condition
+
+The MIB object that returns that information is the ifOperStatus
+
+MIB Object | OID | Description
+-----------| --- | -----------
+ifOperStatus| 1.3.6.1.2.1.2.2.1.8 | Return the status of the interface: <dd>up(1), down(2), testing(3)</dd> 
+
+<p align="center">
+  :information_source: ifOperStatus MIB Object
+</p>
+
+We only want the up interfaces so `numerical equal than 1`. Let's create a OID Condition with the following configuration:
+
+ID | Is Multiple | OID | CondType | CondValue
+---|------------ | --- | -------- | ---------
+ifOperStatus_UP | false | .1.3.6.1.2.1.2.2.1.8 | neq | 1
+
+<p align="center">
+  :information_source: ifOperStatus_UP OID Condition configuration
+</p>
+
+### 4.2 Interfaces ETH like
+
+The MIB object that returns that information is the ifType
+
+MIB Object | OID | Description
+-----------| --- | -----------
+ifType| 1.3.6.1.2.1.2.2.1.3 | The type of interface, distinguished according to the physical/link protocol 
+
+<p align="center">
+  :information_source: ifType MIB Object
+</p>
+
+
+The eth are `ifType = 6`, so we need to configure a new OID Condition:
+
+ID | Is Multiple | OID | CondType | CondValue
+---|------------ | --- | -------- | ---------
+ifType_ETH | false | .1.3.6.1.2.1.2.2.1.3 | neq | 6
+
+<p align="center">
+  :information_source: ifOperStatus_UP OID Condition configuration
+</p>
+### 4.3 Mutiple OID Condition: UP && ETH
+
+In order to apply a multiple condition we need to activate the configuration flag `Is Multiple` and set the field `OID Condition` with the logical combination of already created ones:
+
+ID | Is Multiple | OID Condition | CondType | CondValue
+---|------------ | --- | -------- | ---------
+interfaces_ETH_UP | true| ifOperStatus_UP && ifType_ETH | neq | 6
 
 ### 5. Configure Measurement Filters
 
+Once we have our OID Conditions configured, lets put them on a Measurement Filter. The measurement filter is applied on measurement with Indexed/Tag OIDs.
+
+In our case, we need to create the filter in our ifMIB measurement to only get those interfaces that are UP and are Ethernet like.
+
+To to that, lets create a Measurement Filter:
+
+- Click on Measurement Filters menu
+- Click `+New`button. The filter form will show up.
+
+Lets fill our Measurement filter.
+
+ID | Measurements | Filter Type | OID Condition
+---|------------- | ----------- | ------------- 
+Cisco_ifMIB_UP_ETH | Cisco_ifMIB_Basics  | OID Condition  | interfaces_ETH_UP  | 6
+
+
 ### 5. Configure SNMP Device
 
+Lets do a check what we have done until now:
+
+- We defined our core basic metrics to get performance and port statistics of our device!
+- We defined 3 different measurements with complex indexes that allows to get every entry of metric objects without overlapping!
+- We defined a Basic Template that allows us to configure a new device in less than 1 minute!
+- We defined 3 OID Conditions and created a filter to only get ETH and UP interfaces!
+
+So its time to add our device and attach our already created components:
+
+_Note_: 
+- To simplfy the following configuration, we will skip connection data fields.
+
+
+ID | ConnectionData | Measurement Groups | Measurement Filters
+---|------------- | ----------- | ------------- 
+myCisco_Catalyst | .... | Cisco_Catalyst_Template_Basic | Cisco_ifMIB_UP_ETH
+
 ### 6. Reload configuration
+In order to reload configuration you must click on the menu item "Reload Config". Once the SNMP Collector receives the signal it will try to reload all configuration, during that process you won't be able to navigate until the process is finished. 
+
 
 ### 7. Check your results!
+
+See what are you collecting from the Runtime component!
+- Click on `Runtime` menu item
+- Find your device and check  if its actived and connected. If not, check your connection data!
+- Click  on the eye icon and see what are you collecting!!!
+
+You must check the Metrics Info panel:
+- Check that the are our 3 defined Measurements
+- Click on every measurement and check  the created Metrics and its value
+- Check the indexes are correct and that the filters are applied correctly on our ifMIB measurement!
+
+
+
+
