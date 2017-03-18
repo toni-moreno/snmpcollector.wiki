@@ -2,7 +2,7 @@
 
 ## What is SnmpCollector
 
-SnmpCollector is an Open Source tool an  is full featured Generic SNMP data collector with Web Administration Interface witch has as main goal simplify  the configuration for getting data from any  device witch snmp protocol support and send resulting data to a influxdb.
+SnmpCollector is an Open Source tool and  is full featured Generic SNMP data collector with Web Administration Interface which has as main goal simplify  the configuration for getting data from any  device witch snmp protocol support and send resulting data to a influxdb.
 
 ## Features
 
@@ -18,11 +18,14 @@ These are the features for the snmp agent and the webui embedded tool
 * Gather of SNMP Scalar an Tabular values.
 * Support for filtering table rows, based on snmp data conditions (OIDConditions)
 * Support for table row filtering,based on fixed rules (fileConditions) --compatibility with influxsnmp tool--
+* Support for custom filters from any table (online selectable via webUI)
+* Support for multiple conditions (combined in evaluated expressions)
 * Support for Override column aliases with custom labels
 * Send self monitoring stats to any influxdb 
 * Support for Influxdb > 1.0
 * SQLite/MySQL SQL based configuration 
 * influxdb complete customized  measurements,field and tag names
+* Metric OID Condition Counter (to send only counted results of OID conditions)
 
 ### WebUI Features
 
@@ -33,15 +36,12 @@ These are the features for the snmp agent and the webui embedded tool
 * Online Configuration reload
 * Online device activation/deactivation , and log 
 * REST API support
+* Configuration for Import and Export 
 
 ### What to expect on version 1.0
 
 * Automatic OID lookup and form completion from MIB database
-* Export/Import Configurations
-* File Filter configuration from WebUI and stored in DB
-* New Metric OIDCondition Counter
-* New Metric String to number MAP
-* New combined filters 
+* token based authentication to enable Remote Authentication via REST API
 
 # Installation and Setup
 
@@ -204,7 +204,7 @@ id| Text String that uniquely identify the metric recommended use the MIB Name, 
 fieldName | set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
 isTag|If true data will be sent as a Influxdb "TAG". (default is false)
 baseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
-DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments]</li><li>(Cooked type) COUNTER64 [Compute increments]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li></ul>
+DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li></ul>
 ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
 GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
 Scale| if set (as a floating point value) computed data will be scaled before sent.
