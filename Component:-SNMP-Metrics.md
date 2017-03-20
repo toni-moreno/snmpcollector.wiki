@@ -6,8 +6,7 @@ This component allows the user define core metrics to be collected from the devi
 
 Configured SNMP Metrics are shown as table. This will appear every time you navigate from menu.
 
-![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_list.JPG)
-
+![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_list.jpg)
 
 ## Add/Edit OID Conditions
 
@@ -17,7 +16,7 @@ Configured SNMP Metrics are shown as table. This will appear every time you navi
 
 The Create/Modify form will show up:
 
-![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_edit.JPG)
+![Create/Modify SNMP Metrics](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_edit.jpg)
 
 ### Configuration Parameters
 
