@@ -23,6 +23,6 @@ The Create/Modify form will show up:
 
   Config Parameter| Description
 ----------------|----------------
-id| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as , should be unique in the database
+ID| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as, should be unique in the database
 Measurements| A list of measurement id's
 Description| A description text for the  measurement group.
