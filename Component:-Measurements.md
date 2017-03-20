@@ -5,19 +5,19 @@ When data are gathered from  SNMP devices we can group them together as we wish 
 
 ## View
 
-Configured SNMP Metrics are shown as table. This will appear every time you navigate from menu.
+Configured **Measurements** are shown as table. This will appear every time you navigate from menu.
 
 ![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_list.JPG)
 
 ## Add/Edit Measurements
 
-- **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the Measurements list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on OID Condition edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on Measurement edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
-![Create/Modify SNMP Metrics](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_edit.JPG)
+![Create/Modify Measurements](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_edit.JPG)
 
 ### Configuration Parameters
 
