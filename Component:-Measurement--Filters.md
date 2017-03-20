@@ -9,9 +9,9 @@ Configured SNMP Metrics are shown as table. This will appear every time you navi
 
 ## Add/Edit Measurement Filters
 
-- **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the Measurement Filters list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on OID Condition edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on Measurement Filter edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
