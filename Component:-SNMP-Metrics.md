@@ -22,20 +22,12 @@ The Create/Modify form will show up:
 
 ## 2- Defining Metrics 
 
-At the metric config view 
-
-![Metric Config Viewer](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/filtered_table_example.JPG)
-
-click on new and will appear the following form:
-
-![create metric](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/edit_filled.JPG)
-
 Config Parameter| Description
 ----------------|----------------
-id| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
-fieldName | set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
-isTag|If true data will be sent as a Influxdb "TAG". (default is false)
-baseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
+ID| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
+FieldName | Set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
+IsTag|If true data will be sent as a Influxdb "TAG". (default is false)
+BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li></ul>
 ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
 GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
@@ -43,26 +35,14 @@ Scale| if set (as a floating point value) computed data will be scaled before se
 Shift| if set (as a floating point value) computed data will be shifted before sent.
 Description | any useful discretion to understand data gathered for this metric ( recommended place here units of the measurement).
 
+_**Notes**_:
 The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
 ### Example: 
 
-**Creating new Multiple OID Condition**
+**Creating new StringEval Metric**
 
 Lets filter all interfaces that are UP and are Ethernet like:
 
@@ -88,3 +68,8 @@ ID|Is Multiple|OIDCond|CondType|CondValue
 cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
 cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
 cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
+
+
+
+
+**Creating new StringEval Metric**
