@@ -161,14 +161,14 @@ _snmpcollector has not yet support for different users with customized Access co
 
 Component | Description
 ----------|------------
-[Influx Servers](#1--adding-influxdb-output-databases) | Add/edit/view InfluxDB servers to store data
-OID Conditions | Add/edit/view OID queries with some conditions to be applied on Metrics and Filters
-SNMP Metrics | Add/edit/view Metrics you want to collect
-Measurements | Add/edit/view Measurements with selected defined Metrics
-Measurement Groups | Add/edit/view groups of Measurements to create easy configuration templates
-Measurement Filters | Add/edit/view Filters to be applied on Measurements and attached to the Device
-Custom Filters | Add/edit/view filters based on a results query
-SNMP Devices | Add/edit/view desired Devices to collect data from
+[Influx Servers](https://github.com/toni-moreno/snmpcollector/wiki/Component:-InfluxDB-Servers) | Add/edit/view InfluxDB servers to store data
+[OID Conditions](https://github.com/toni-moreno/snmpcollector/wiki/Component:-OID-Conditions) | Add/edit/view OID queries with some conditions to be applied on Metrics and Filters
+[SNMP Metrics](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Metrics) | Add/edit/view Metrics you want to collect
+[Measurements](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Measurements) | Add/edit/view Measurements with selected defined Metrics
+[Measurement Groups](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Measurement-Groups) | Add/edit/view groups of Measurements to create easy configuration templates
+[Measurement Filters](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Measurement--Filters) | Add/edit/view Filters to be applied on Measurements and attached to the Device
+[Custom Filters](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Custom-Filters) | Add/edit/view filters based on a results query
+[SNMP Devices](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Devices) | Add/edit/view desired Devices to collect data from
 
 #### View
 
@@ -188,7 +188,7 @@ All components are listed with a table. The list view allows the user to add/mod
 
 Component | Description
 ----------|------------
-Runtime | View what the agent is collecting and change options on runtime
+[Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime) | View what the agent is collecting and change options on runtime
 
 ### Data Management
 
