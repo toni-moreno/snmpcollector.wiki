@@ -1,12 +1,12 @@
 # SNMP Devices
 
-A Measurement Group is a collection  of measurements, and its main goal is to act as a "Product" or "Device Model" Template. Once defined should be easy creating new devices and only adding this measurement group. You can add as many measurements as you wish.
+The core component: SNMP Devices. The user will define Devices to poll data from using SNMP protocol.
 
 ## View
 
-Configured **Measurement Groups** are shown as table. This will appear every time you navigate from menu.
+Configured **SNMP Devices** are shown as table. This will appear every time you navigate from menu.
 
-![Measurement Groups list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_list.JPG)
+![SNMP Devices list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_list.JPG)
 
 
 ## Add/Edit SNMP Devices
