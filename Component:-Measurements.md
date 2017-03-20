@@ -9,7 +9,7 @@ Configured SNMP Metrics are shown as table. This will appear every time you navi
 
 ![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_list.JPG)
 
-## Add/Edit OID Conditions
+## Add/Edit Measurements
 
 - **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
@@ -36,55 +36,20 @@ IndexAsValue| (only required for SNMP Table based data) if true we will send Tag
 Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result coocked or captured is `0`</li><ul>
 
 _**Notes**_:
-The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
+We recommend to set all indexed metrics on a same measurement, this will reduce the polling time to create the index or filters.
 
+## Examples
 
+### A.Setting up Measurements with different report conditions:
 
-## Example: Creating new StringEval Metric
+Let's create a Measurement that includes  the following Metrics, indexed by ifName:
 
+(TODO)...
 
-Let's create a SNMP Metric that computes the `TotalOctets` on each port. The formula follows as:
-````
-TotalOctets = (ifHCInOctets + ifHCOutOctets)
-````
+> ### 1. Add needed metrics to get our new string eval metric:
 
-### 1. Add needed metrics to get our new string eval metric:
+> ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
+> --|---------|-------|-----------|---------|-------|-----|-----|-----
+> ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
+> ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
 
-ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
---|---------|-------|-----------|---------|-------|-----|-----|-----
-ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
-ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
-
-
-### 2. Add `TotalOctets` metric:
-
-ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
---|---------|-------|-----------|---------|-------|-----|-----|-----
-TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
-
-
-### 3. Result
-
-The SNMP Metric list must be like:
-
-ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
---|---------|-------|-----------|---------|-------|-----|-----|-----
-ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
-ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
-TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
-
-## Example: Creating new StringParser Metric
-
-Some OIDs results are full strings that contains on some part of its texts the value that we wants to capture.
-In this example we will work with an Infoblox device and the following OID that gives us Fan1 RPM: `.1.3.6.1.4.1.7779.3.1.1.2.1.10.1.3.28`, with an output as: `FAN 1: 8725 RPM`
-
-
-### 1. Define the regex that would capture the group:
-
-We need to capture the RPM speed, so we define the capture group as: `.*: *([0-9]*)* *RPM`
-
-### 2. Add new StringParser metric
-
-ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
---|---------|-------|-----------|---------|-------|-----|-----|-----
-Infoblox_FanState1|fanState1| |STRINGPARSER| `.*: *([0-9]*)* *RPM` | |0|0|false
