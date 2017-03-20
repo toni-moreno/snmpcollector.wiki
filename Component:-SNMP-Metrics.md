@@ -8,7 +8,7 @@ Configured SNMP Metrics are shown as table. This will appear every time you navi
 
 ![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_list.jpg)
 
-## Add/Edit OID Conditions
+## Add/Edit SNMP Metrics
 
 - **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
