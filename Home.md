@@ -141,7 +141,9 @@ If you have any problems please open issue to the snmpcollector team
 
 #  SNMP/Devices Configuration 
 
-## 1. WebUI access.
+## 0 - WebUI access.
+
+### Login
 
 Open the url http://your_snmpcollector_agent_host:8090/ 
 
@@ -155,7 +157,22 @@ Once logged you will see the main Runtime view with a list of devices and it's s
 
 _snmpcollector has not yet support for different users with customized Access control , right now It has only one administrative user that can be customized into the [database] config.toml section with full access to all devices, configurations, runtime , console_
 
-## 1- Adding Influxdb output databases
+### Available components
+
+Component | Description
+----------|------------
+[Influx Servers](#1--adding-influxdb-output-databases) | Add/edit/view InfluxDB servers to store data
+OID Conditions | Add/edit/view OID queries with some conditions to be applied on Metrics and Filters
+SNMP Metrics | Add/edit/view Metrics you want to collect
+Measurements | Add/edit/view Measurements with selected defined Metrics
+Measurement Groups | Add/edit/view groups of Measurements to create easy configuration templates
+Measurement Filters | Add/edit/view Filters to be applied on Measurements and attached to the Device
+Custom Filters | Add/edit/view filters based on a results query
+SNMP Devices | Add/edit/view desired Devices to collect data from
+Runtime | View what the agent is collecting and change options on runtime
+
+
+## 1- Adding InfluxDB output databases
 
 Fist you need is create a new Influxdb output database. 
 
