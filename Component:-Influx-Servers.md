@@ -1,6 +1,6 @@
 # Influx Servers
 
-Defined InfluxDB Servers where collected metrics are stored.
+Defined **InfluxDB Servers** where collected metrics are stored.
 
 ## View
 
