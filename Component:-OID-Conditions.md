@@ -4,7 +4,7 @@ This component allows the user define some conditions based on OID query and rul
 
 ## View
 
-Configured OID Conditions are shown as table. This will appear every time you navigate from menu.
+Configured **OID Conditions** are shown as table. This will appear every time you navigate from menu.
 
 ![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_list.jpg.JPG)
 
@@ -17,7 +17,7 @@ Configured OID Conditions are shown as table. This will appear every time you na
 
 The Create/Modify form will show up:
 
-![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_edit.jpg)
+![Edit/Modify OID Conditions](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_edit.jpg)
 
 ### Configuration Parameters
 
