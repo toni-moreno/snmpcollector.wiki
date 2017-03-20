@@ -77,11 +77,11 @@ Some OIDs results are full strings that contains on some part of its texts the v
 In this example we will work with an Infoblox device and the following OID that gives us Fan1 RPM: `.1.3.6.1.4.1.7779.3.1.1.2.1.10.1.3.28`, with an output as: `FAN 1: 8725 RPM`
 
 
-### B.1 Define the regex that would capture the group:
+#### B.1 Define the regex that would capture the group:
 
 We need to capture the RPM speed, so we define the capture group as: `.*: *([0-9]*)* *RPM`
 
-### B.2 Add new StringParser metric
+#### B.2 Add new StringParser metric
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
