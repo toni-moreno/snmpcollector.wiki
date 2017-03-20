@@ -1,0 +1,62 @@
+# OID Conditions
+
+This component allows the user define some conditions based on OID query and rules. Those Conditions can be used on `SNMP Metrics` to create counters and to create `Measurement Filters`
+
+## View
+
+Configured OID Conditions are shown as table. This will appear every time you navigate from menu.
+
+![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_list.jpg.JPG)
+
+
+## Add/Edit OID Conditions
+
+- **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+
+- **Edit**: Click on OID Condition edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+
+The Create/Modify form will show up:
+
+![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_edit.jpg)
+
+### Configuration Parameters
+
+These are the following parameters, that let you create an HTTP based InfluxDB Connection
+
+Config Parameter| Description
+----------------|----------------
+ID| Text String that uniquely identify the OIDCondition
+Host| Select if the OID must apply multiple or not: <ul><li> `true`: apply logical syntax with existing OIDs Conditions </li> <li> `false`: apply the set condition on OID query</li></ul>
+OID/OID Condition| Depending on isMultiple value: <ul><li>Base OID to get data from</li><li>Logical syntax using existing OID Conditions
+Condition Type| (Only applied on `Multiple: false`) All possible conditions <br/><br/><ul><li><strong>neq</strong>: returns true if value is equal (number evaluation)</li><li><strong>nlt</strong>:returns true if value is less than (number evaluation)</li><li><strong>ngt</strong>:returns true if value is greather than (number evaluation)</li><li><strong>nge</strong>:returns true if value is greater or equal than (number evaluation)</li><li><strong>nle</strong>:returns true if value is less or equal  (number evaluation)</li><li><strong>match</strong>:returns true if value match (regex string evaluation)</li><li><strong>nomatch</strong>:returns true if value not match (regex string evaluation)</li></ul>
+Condition Value| the number or regex will apply to filter result from queried SNMP OID's 
+Description| Some useful description to administrators
+
+### Example: 
+
+**Creating new Multiple OID Condition**
+
+Lets filter all interfaces that are UP and are Ethernet like:
+
+1. Add single OID Conditions, the result must be like:
+
+ID|Is Multiple|OIDCond|CondType|CondValue
+--|-----------|-------|--------|----------
+cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
+cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
+
+2. Add a OID Condition with `IsMultiple = true`
+Now the `OID Condition` field must be filled with a logical expression that uses already defined conditions:
+
+ID|Is Multiple|OIDCond
+--|-----------|-------
+cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
+
+3. Result
+
+The OID Condition list must be like:
+ID|Is Multiple|OIDCond|CondType|CondValue
+--|-----------|-------|--------|----------
+cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
+cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
+cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
