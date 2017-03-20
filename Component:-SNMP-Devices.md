@@ -1,0 +1,67 @@
+# SNMP Devices
+
+A Measurement Group is a collection  of measurements, and its main goal is to act as a "Product" or "Device Model" Template. Once defined should be easy creating new devices and only adding this measurement group. You can add as many measurements as you wish.
+
+## View
+
+Configured **Measurement Groups** are shown as table. This will appear every time you navigate from menu.
+
+![Measurement Groups list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_list.JPG)
+
+
+## Add/Edit SNMP Devices
+
+- **Add**: In the SNMP Devices list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+
+- **Edit**: Click on SNMP Devices edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+
+The Create/Modify form will show up:
+
+![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_edit_1.jpg)
+<br/>
+![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/SnmpDevices/config_snmp_devices_edit_2.jpg)
+
+### Configuration Parameters
+
+Config Parameter| Description
+----------------|----------------
+ID| Text String that uniquely identify the device , should be unique in the config db, it can be hostname, serial number or any other text id
+Host| the network direction the agent will  use to do snmp connection , could be IP or fqdn name
+Port|the network port where the agent will use to do snmp connections
+Snmpversion| could be any of these [1,2c,3]
+disable snmpbulk| if true the bulk feature won't be used ( these feature is needed to query IBM XIV disk arrays, which has a  snmpv2/v3 agent with a buggy bulk support)
+Community| the snmp version 2 community
+v3seclevel|(only for snmpv3) define the level of security needed for the connection valid values are.<br/><br/><ul><li>NoAuthNoPriv</li><li>AuthNoPriv</li><li>AuthPriv</li></ul>
+v3authuser|(snmpv3 only) the username that will establish the snmp query
+v3authpass|(snmpv3 only) the authentication password
+v3authprot|(snmpv3 only) the Authentication Protocol  values should be any of "MD5", "SHA"
+v3privpass|(snmpv3 only) Privacy password
+v3privprot|(snmpv3 only) Privacy Protocol values should be any of [ "DES", "AES"]
+Freq| Frequency of polling in seconds ( default 30 sec if not set)
+FilterUpdate| Number pof complete polls that agent will wait before perform snmp table index/filter updates , the final update time will be  Freq*FilterUpdate ( in seconds) Default 1h 
+DeviceTagName| Tag name the agent will send to the output db  (default : "device"), could be any of the other more explicit tagname depending on the device type, context , by example  (router,switch,firewall,dns..etc)
+DeviceTagValue| could be one of these:<br><ul><li><strong>id</strong>: will send as device tag the configured ID for this measurement</li><li><strong>Host</strong>will send as device tag data configured in the Host configuration (name or IP).
+ExtraTags|an array of tags for this device that will be sent on all its measurements.
+Measurement Groups|an array of Measurement Group ID.
+Filters| an array for configured filters
+
+### Test Connection
+
+When editing or adding a SNMPDevice there is the option to send a query and check its connectivity and send OID queries from already defined components.
+
+To access on the Test Connection Modal, click on `Test Connection`
+
+![Test Connection Modal](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/TestConnectionModal/config_test_connection_list.JPG)
+
+The user can select the `OID Source`:
+
+![OID Source](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/TestConnectionModal/config_test_connection_components.JPG)
+
+The OID related on selected component will load and the user will be able to send query to see those results:
+
+![OID Source](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/TestConnectionModal/config_test_connection_oid.JPG)
+
+![OID Source](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/TestConnectionModal/config_test_connection_result.JPG)
+
+
+
