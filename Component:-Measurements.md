@@ -21,8 +21,6 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
-## 2- Defining Metrics 
-
   Config Parameter| Description
 ----------------|----------------
 ID| Text String that uniquely identify the measurement recommended use the MIB Name prefixed/suffixed with some other string data we can easily identify (as manufacturer or model) that will help us to look in the Measurement config section, should be unique in the database
