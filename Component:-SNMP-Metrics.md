@@ -40,35 +40,38 @@ The SnmpCollector Metric engine computes all its data and sent them as floating 
 
 
 
-### Example: 
+## Example: Creating new StringEval Metric
 
-**Creating new StringEval Metric**
 
-Lets filter all interfaces that are UP and are Ethernet like:
+Let's create a SNMP Metric that computes the `TotalOctets` on each port. The formula follows as:
+````
+TotalOctets = (ifHCInOctets + ifHCOutOctets)
+````
 
-1. Add single OID Conditions, the result must be like:
+### 1. Add needed metrics to get our new string eval metric:
 
-ID|Is Multiple|OIDCond|CondType|CondValue
---|-----------|-------|--------|----------
-cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
-cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
+ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
+--|---------|-------|-----------|---------|-------|-----|-----|-----
+ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
+ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
 
-2. Add a OID Condition with `IsMultiple = true`
-Now the `OID Condition` field must be filled with a logical expression that uses already defined conditions:
 
-ID|Is Multiple|OIDCond
---|-----------|-------
-cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
+### 2. Add `TotalOctets` metric:
 
-3. Result
+ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
+--|---------|-------|-----------|---------|-------|-----|-----|-----
+TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
 
-The OID Condition list must be like:
-ID|Is Multiple|OIDCond|CondType|CondValue
---|-----------|-------|--------|----------
-cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
-cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
-cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
 
+### 3. Result
+
+The SNMP Metric list must be like:
+
+ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
+--|---------|-------|-----------|---------|-------|-----|-----|-----
+ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
+ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
+TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
 
 
 
