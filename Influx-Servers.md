@@ -11,16 +11,21 @@ Configured Influx Servers are shown as table. This will appear every time you na
 
 ## Add/Edit InfluxDB output databases
 
-- `Add` In the Influx servers list click on new button ![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
+- **Add**: In the InfluxDB Servers list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
+- **Edit**: In the desired item click the Edit button 
 
-![Influx servers edit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.jpg)
+The Create/Modify form will show up:
 
-These are the following parameters, that let you create an HTTP based Influxdb Connection
+![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
+
+### Configuration Parameters
+
+These are the following parameters, that let you create an HTTP based InfluxDB Connection
 
 Config Parameter| Description
 ----------------|----------------
-id| Text String that uniquely identify the influxdb connection
+ID| Text String that uniquely identify the influxdb connection
 Host| the hostname/IP to connect
 Port| the port to connect
 DB| the influxdb Database
