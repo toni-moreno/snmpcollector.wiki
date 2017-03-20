@@ -64,4 +64,9 @@ The OID related on selected component will load and the user will be able to sen
 ![OID Source](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/TestConnectionModal/config_test_connection_result.JPG)
 
 
+### Filter Connection
 
+As the user is editing or adding a new Device it a Custom Filter can be created directly from its form.
+To access, click on "Filter Connection" button and the form will shown up.
+
+For more information, check Component: Custom Filters
