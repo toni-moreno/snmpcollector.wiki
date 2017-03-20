@@ -3,7 +3,7 @@ Filters allows to filter collected data from different Measurements. The filters
 
 ## View
 
-Configured SNMP Metrics are shown as table. This will appear every time you navigate from menu.
+Configured Measurement Filters are shown as table. This will appear every time you navigate from menu.
 
 ![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/MeasurementFilters/config_meas_filters_list.JPG)
 
