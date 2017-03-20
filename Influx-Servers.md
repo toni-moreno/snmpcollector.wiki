@@ -13,7 +13,7 @@ Configured Influx Servers are shown as table. This will appear every time you na
 
 - **Add**: In the InfluxDB Servers list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
 
-- **Edit**: In the desired item click the Edit button 
+- **Edit**: Click on InfluxDB edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
@@ -26,20 +26,21 @@ These are the following parameters, that let you create an HTTP based InfluxDB C
 Config Parameter| Description
 ----------------|----------------
 ID| Text String that uniquely identify the influxdb connection
-Host| the hostname/IP to connect
-Port| the port to connect
-DB| the influxdb Database
-User| the user which you need to login to the influx db
-Password|a valid password
-Retention Policy| the  database retention  policy
-Timeout|
+Host| The hostname/IP to connect
+Port| The port to connect
+DB| InfluxDB database's Name
+User| User with `Write` privilages on selected InfluxDB DB
+Password| Password of related User
+Retention Policy| Database retention policy name
+Timeout| Connection timeout
 User Agent| HTTP user agent sent to the database backend ( useful to debug input data from de backend view), if not set the agent will send as user agent _snmpCollector-`<InstanceID>`_ (from the [general] config.toml section)
-Description| some useful description to administrators
+Description| Some useful description to administrators
 
 ### Dummy Server 
-On first execution , there is not any database configured, and anyway you could add devices and restart agent. In this  scenario a internal "dummy Server" is created to send data from all gathered devices, and finally this dummy server will discard them.
+
+Until the user doesn't set up any database, an internal `dummy server` is created to send data from all gathered devices discarding data at the end of poll.
 
 ### The "default" Server
-SnmpCollector is able to send its own stats to a InfluxDB , It will look for a influx-server  named "default" to use as output backend, if doesn't exist It will send over the Dummy Server.
+SnmpCollector is able to send its own stats to InfluxDB: it will look for an InfluxDB Server named "default" to use as output backend, if it doesn't exist It will send over the `Dummy Server`.
 
 (Pending define default and dummy influxservers)
