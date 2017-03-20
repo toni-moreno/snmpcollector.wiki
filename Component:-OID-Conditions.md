@@ -34,7 +34,7 @@ Description| Some useful description to administrators
 
 ## Examples: 
 
-### A. Creating new Multiple OID Condition**
+### A. Creating new Multiple OID Condition
 
 Lets filter all interfaces that are UP and are Ethernet like:
 
