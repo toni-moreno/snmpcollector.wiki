@@ -32,27 +32,27 @@ Condition Type| (Only applied on `Multiple: false`) All possible conditions <br/
 Condition Value| the number or regex will apply to filter result from queried SNMP OID's 
 Description| Some useful description to administrators
 
-### Example: 
+## Examples: 
 
-**Creating new Multiple OID Condition**
+### A. Creating new Multiple OID Condition**
 
 Lets filter all interfaces that are UP and are Ethernet like:
 
-1. Add single OID Conditions, the result must be like:
+#### A.1 Add single OID Conditions, the result must be like:
 
 ID|Is Multiple|OIDCond|CondType|CondValue
 --|-----------|-------|--------|----------
 cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
 cond_if_name_match_eth|false| .1.3.6.1.2.1.31.1.1.1.1|match|eth.*
 
-2. Add a OID Condition with `IsMultiple = true`
+#### A.2 Add a OID Condition with `IsMultiple = true`
 Now the `OID Condition` field must be filled with a logical expression that uses already defined conditions:
 
 ID|Is Multiple|OIDCond
 --|-----------|-------
 cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
 
-3. Result
+#### A.3 Result
 
 The OID Condition list must be like:
 ID|Is Multiple|OIDCond|CondType|CondValue
