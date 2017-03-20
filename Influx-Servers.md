@@ -29,7 +29,7 @@ ID| Text String that uniquely identify the influxdb connection
 Host| The hostname/IP to connect
 Port| The port to connect
 DB| InfluxDB database's Name
-User| User with `Write` privilages on selected InfluxDB DB
+User| Username with `WRITE` privileges on selected InfluxDB database
 Password| Password of related User
 Retention Policy| Database retention policy name
 Timeout| Connection timeout
