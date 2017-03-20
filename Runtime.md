@@ -11,7 +11,7 @@ On the eye icon you will see both state and number of measurements/metrics confi
 
 ## System description
 
-![Host Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_info_operations.jpg)
+![Host Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_info_operations.JPG)
 
 ## Measurement online data
 
