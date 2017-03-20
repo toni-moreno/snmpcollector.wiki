@@ -20,8 +20,6 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
-## 2- Defining Metrics 
-
 Config Parameter| Description
 ----------------|----------------
 ID| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
@@ -38,9 +36,9 @@ Description | any useful discretion to understand data gathered for this metric 
 _**Notes**_:
 The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
 
+## Examples
 
-
-## Example: Creating new StringEval Metric
+### A.Creating new StringEval Metric
 
 
 Let's create a SNMP Metric that computes the `TotalOctets` on each port. The formula follows as:
@@ -48,7 +46,7 @@ Let's create a SNMP Metric that computes the `TotalOctets` on each port. The for
 TotalOctets = (ifHCInOctets + ifHCOutOctets)
 ````
 
-### 1. Add needed metrics to get our new string eval metric:
+#### A.1 Add needed metrics to get our new string eval metric:
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
@@ -56,14 +54,14 @@ ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
 ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
 
 
-### 2. Add `TotalOctets` metric:
+#### A.2 Add `TotalOctets` metric:
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
 TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
 
 
-### 3. Result
+#### A.3 Result
 
 The SNMP Metric list must be like:
 
@@ -73,17 +71,17 @@ ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
 ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
 TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
 
-## Example: Creating new StringParser Metric
+### B. Creating new StringParser Metric
 
 Some OIDs results are full strings that contains on some part of its texts the value that we wants to capture.
 In this example we will work with an Infoblox device and the following OID that gives us Fan1 RPM: `.1.3.6.1.4.1.7779.3.1.1.2.1.10.1.3.28`, with an output as: `FAN 1: 8725 RPM`
 
 
-### 1. Define the regex that would capture the group:
+### B.1 Define the regex that would capture the group:
 
 We need to capture the RPM speed, so we define the capture group as: `.*: *([0-9]*)* *RPM`
 
-### 2. Add new StringParser metric
+### B.2 Add new StringParser metric
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
