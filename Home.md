@@ -190,7 +190,7 @@ Component | Description
 ----------|------------
 [Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime) | View what the agent is collecting and change options on runtime
 
-### Data Management
+### Data Managements
 
 Component | Description
 ----------|------------
