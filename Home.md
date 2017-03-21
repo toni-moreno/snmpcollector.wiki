@@ -139,7 +139,7 @@ After that you will be able to start an snmpcollector agent instance with a  zer
 
 If you have any problems please open issue to the snmpcollector team
 
-#  SNMP/Devices Configuration 
+#  WebUI Navigation Features
 
 ## WebUI access.
 
