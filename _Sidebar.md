@@ -9,7 +9,7 @@
 - [Custom Filters](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Custom-Filters)
 - [SNMP Devices](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Devices)
 
-## [Runtime](https://github.com/toni-moreno/snmpcollector/wiki#runtime)
+## [Runtime](https://github.com/toni-moreno/snmpcollector/wiki#runtime-service)
 - [Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime)
 
 ## [Data management](https://github.com/toni-moreno/snmpcollector/wiki#data-management)
