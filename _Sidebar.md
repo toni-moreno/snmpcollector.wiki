@@ -1,8 +1,6 @@
-```html
-+SNMPCollector
-```
-### Components
-- [```InfluxDB Servers```](http://google.es)
+#SNMPCollector
+## Components
+- [InfluxDB Servers](http://google.es)
 - OID Conditions
 - SNMP Metrics
 - Measurements
