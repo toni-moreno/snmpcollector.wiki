@@ -184,13 +184,13 @@ All components are listed with a table. The list view allows the user to add/mod
 
 
 
-### Runtime service
+### Runtime component
 
 Component | Description
 ----------|------------
 [Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime) | View what the agent is collecting and change options on runtime
 
-### Data Management Service
+### Data Management component
 
 Component | Description
 ----------|------------
