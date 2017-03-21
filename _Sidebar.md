@@ -1,5 +1,5 @@
 # [SNMPCollector](https://github.com/toni-moreno/snmpcollector/wiki/)
-## Components
+## [Components](https://github.com/toni-moreno/snmpcollector/wiki#available-components)
 - [Influx Servers](https://github.com/toni-moreno/snmpcollector/wiki/Component:-InfluxDB-Servers) 
 - [OID Conditions](https://github.com/toni-moreno/snmpcollector/wiki/Component:-OID-Conditions) 
 - [SNMP Metrics](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Metrics)
@@ -9,9 +9,9 @@
 - [Custom Filters](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Custom-Filters)
 - [SNMP Devices](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Devices)
 
-## Runtime
+## [Runtime](https://github.com/toni-moreno/snmpcollector/wiki#runtime)
 - [Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime)
 
-## Data management
+## [Data management](https://github.com/toni-moreno/snmpcollector/wiki#data-management)
 - Import
 - Export
