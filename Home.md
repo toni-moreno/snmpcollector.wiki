@@ -47,9 +47,9 @@ These are the features for the snmp agent and the webui embedded tool
 
 Head to and download the latest release and Install the suitable package  for your distribution
 
-Debian | RedHat
--------|--------
-[deb](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb.sha1)|[rpm](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm.sha1)
+Debian | RedHat |Docker
+-------|--------|------
+[deb](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb.sha1)|[rpm](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm.sha1)| `docker run -d --name=snmpcol_instance00 -p 80:8090 -v /mylocal/conf:/opt/snmpcollector/conf -v /mylocal/log:/opt/snmpcollector/log  tonimoreno/snmpcollector`
 
 You can see a list of features and changes in the [ChangeLog](https://github.com/toni-moreno/snmpcollector/blob/master/CHANGELOG.md)
 
