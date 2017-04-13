@@ -84,10 +84,11 @@ Check an feel free to change any of the predefined parameters in the  main confi
 [database]
  #type sets the sql backend , valid values sqlite3,mysql
  type = "sqlite3"
- # these parameters are only for mysql
+ type = "sqlite3"
+ # these parameters are only for mysql (use mysql_setup.sql before)
  # host = 127.0.0.1:3306
- # user = "root"
- # password = ""
+ # user = "snmpcoluser"
+ # password = "snmpcolpass"
  # name sets the database name
  name = "snmpcollector"
  # sqllogfile sets the name for a file in the log/ directory where sql backend will write all SQL transactions
@@ -135,7 +136,20 @@ Check an feel free to change any of the predefined parameters in the  main confi
  cookieid ="my_instance_cookie"
 ````
 
-After that you will be able to start an snmpcollector agent instance with a  zero configuration (without devices or metric definitions).
+After that and if you are using sqlite3 config backend you  will be able to start an snmpcollector agent instance with a  zero configuration (without devices or metric definitions). It you prefer MySQL you must setup the database first
+
+### MySQL Initial Setup 
+
+After mysql install you will have to create  the database and configure user credentials over it you could use the following sql.
+
+````sql
+create database snmpcollector;
+GRANT USAGE ON `snmpcollector`.* to 'snmpcoluser'@'localhost' identified by 'snmpcolpass';
+GRANT ALL PRIVILEGES ON `snmpcollector`.* to 'snmpcoluser'@'localhost' with grant option;
+flush privileges;
+````
+
+
 
 If you have any problems please open issue to the snmpcollector team
 
