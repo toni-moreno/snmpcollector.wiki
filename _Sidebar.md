@@ -15,3 +15,5 @@
 ## [Data management](https://github.com/toni-moreno/snmpcollector/wiki#data-management-component)
 - Import
 - Export
+## [TroubleShooting](https://github.com/toni-moreno/snmpcollector/wiki/Troubleshooting)
+
