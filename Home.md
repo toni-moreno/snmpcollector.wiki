@@ -84,7 +84,6 @@ Check an feel free to change any of the predefined parameters in the  main confi
 [database]
  #type sets the sql backend , valid values sqlite3,mysql
  type = "sqlite3"
- type = "sqlite3"
  # these parameters are only for mysql (use mysql_setup.sql before)
  # host = 127.0.0.1:3306
  # user = "snmpcoluser"
@@ -119,6 +118,8 @@ Check an feel free to change any of the predefined parameters in the  main confi
  freq = 60
  #prefix for measurement naming
  prefix = ""
+ #inherit device tags
+ inheritdevicetags = true
  #adds extra tags to the measurement config should be set as a csv - tag=value1,tag2=value2,...,tagN=valN
  extratags = [ "instance=snmpcollector01" ]
 
