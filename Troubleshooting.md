@@ -81,11 +81,10 @@ measurement| description
 <prefix>selfmon_device_stats | send statistic data form each gathering device
 
 #### selfmon_gvm
-(https://github.com/YoSmudge/go-stats)
 
 FieldName | Source| Unit |Description
 ----------|-------|------|-------
-__runtime_goroutines__ | | number | Number of currently running goroutines
+__runtime_goroutines__ |runtime.NumGoroutine() | number | Number of currently running goroutines
 __mem.alloc__ | runtime.ReadMemStats.Alloc | bytes |Total bytes allocated
 __mem.mallocs__ | runtime.ReadMemStats.Mallocs | mallocs per second | Number of Mallocs issued to the system
 __mem.frees__ | runtime.ReadMemStats.Frees | frees per second | Number of frees issued to the system
@@ -101,7 +100,6 @@ __gc.gc_per_second__ |memStats.NumGC |#gc/second|number of gc's per second ( nor
 
 FieldName | Description
 ----------|------------
-
 __snmp_oid_get_all__| All Gathered snmp metrics ( sum of snmpget oid's and all received oid's in snmpwalk queries)
 __snmp_oid_get_processed__| Gathered and processed snmp metrics after filters are applied ( not always sent to the backend it depends on the report flag)
 __snmp_oid_get_errors__| number of  oid with errors for all measurements
