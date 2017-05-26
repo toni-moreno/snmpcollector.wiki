@@ -113,3 +113,6 @@ __metric_sent__| number of metrics sent (taken as fields) for all measurements
 __metric_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
 __measurement_sent__| (number of  measurements build to send as a single request sent to the backend)
 __measurement_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
+
+
+Use this [GRAFANA DEVICE STATISTICS DASHBOARD](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_DEVICESTATISTICS.json) to see your device stats
