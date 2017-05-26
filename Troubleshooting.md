@@ -115,4 +115,4 @@ __measurement_sent__| (number of  measurements build to send as a single request
 __measurement_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
 
 
-Use this [GRAFANA DEVICE STATISTICS DASHBOARD](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_DEVICESTATISTICS.json) to see your device stats
+Use this [GRAFANA SNMPCOLLECTOR DEVICE STATISTICS DASHBOARD](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_DEVICESTATISTICS.json) to see your device stats and  this [GRAFANA SNMPCOLLECTOR GVM STATISTICS DASHBOARD ](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_GVM.json) to see internal Golang Virtual Machine evolution
