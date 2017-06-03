@@ -60,7 +60,7 @@ $VAR will be equivalent to ${VAR|ALL|STRING} and also to ${VAR||}
 
 regex section|meaning
 -------------|--------
- __regex-expresion__| could be any valid [golang based regular expressions](https://github.com/google/re2/wiki/Syntax). These regular expressions should have defined [capturing groups](http://www.regular-expressions.info/refcapture.html)<br/> __Limitation__:  we can not use the "\|" character because of this character would alter the `${VAR|SELECTOR|TRANSFORMATOR}` struct.  ( In the future would should improve syntax to avoid this limitation).
+ __regex-expresion__| could be any valid [golang based regular expressions](https://github.com/google/re2/wiki/Syntax). These regular expressions should have defined [capturing groups](http://www.regular-expressions.info/refcapture.html)<br/> __Limitation__:  we can not use the "\|" character because of this character would alter the `${VAR\|SELECTOR\|TRANSFORMATOR}` struct.  ( In the future would should improve syntax to avoid this limitation).
  __substitution-expression__| any string containing valid [back references](http://www.regular-expressions.info/refcapture.html) ie "\1, \2, \3, ..... etc", for previously defined capturing groups
  
 
