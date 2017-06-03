@@ -31,7 +31,7 @@ TagOID|(only required for SNMP indirect Tag based data) the OID will be queried 
 IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
 IndexTAGFormat|(only required for SNMP Table based data) enable custom format for TAGS based on parameters from values and indexes from IndexOID ( parameters as $IDX1 and $VAL1) or TagOID when measurement is defined as indirect indexes defined ( parameters $IDX2 and $VAL2). <br/> Default format is $VAL1 for direct indexed tables and $VAL2 for indirect indexed.<br/> example: `[$IDX1]-$VAL1` will be sent as tag a "[2]-eth2 (see IndexTagFormat below for more detailed info) "   
 IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
-Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result coocked or captured is `0`</li><ul>
+Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result cooked or captured is `0`</li><ul>
 
 _**Notes**_:
 We recommend to set all indexed metrics on a same measurement, this will reduce the polling time to create the index or filters.
@@ -54,22 +54,30 @@ User can also take parts of each variable and apply transformation to get desire
 $VAR will be equivalent to ${VAR|ALL|STRING} and also to ${VAR||}
 
 #### defined selectors 
-* ALL: complete string
-* DOT[X:Y] : splits variable in an array of numbers and select only from the Xth to the Yth value, if X is omitted 0 will be chosen , if  Y is omitted the last element on the splitted array will be chosen , in this mode DOT[0:] is equivalent to ALL. Counter always begins from 0 and both X and Y position will be included in the final selection
+* __ALL__: complete string
+* __DOT[X:Y]__ : splits variable in an array of numbers and select only from the Xth to the Yth value, if X is omitted 0 will be chosen , if  Y is omitted the last element on the splitted array will be chosen , in this mode DOT[0:] is equivalent to ALL. Counter always begins from 0 and both X and Y position will be included in the final selection
+* __REGEX/regex-expression/substitution-expression/__: (since 0.7.3) Regex based Substitution pattern , each section is described in the following table
+
+regex section|meaning
+-------------|--------
+ __regex-expresion__| could be any valid [golang based regular expressions](https://github.com/google/re2/wiki/Syntax). These regular expressions should have defined [capturing groups](http://www.regular-expressions.info/refcapture.htm)<br/> __Limitation__:  we can not use the "\|" character because of this character would alter the `${VAR|SELECTOR|TRANSFORMATOR}` struct.  ( In the future would should improve syntax to avoid this limitation).
+ __substitution-expression__| any string containing valid [back references](http://www.regular-expressions.info/refcapture.html) ie "\1, \2, \3, ..... etc", for previously defined capturing groups
+ 
+
 
 #### Defined transformations 
 
-* STRING : return the selected value as an string
-* DEC2ASCII: decode a dotted separated string with numbers as ascii bytes of a string ("100.101.102.97.117.108.116" will be "default")
+* __STRING__ : return the selected value as an string
+* __DEC2ASCII__: decode a dotted separated string with numbers as ascii bytes of a string ("100.101.102.97.117.108.116" will be "default")
  
 #### Example
 
 We can use inetCidrRouteIfIndex as example:
-The following is the ouput from one row of the table with "snmpwalk".
+The following is the output from one row of the table with "snmpwalk".
 ````
 IP-FORWARD-MIB::inetCidrRouteIfIndex.ipv4."0.0.0.0".0.2.0.0.ipv4."10.0.2.2" = INTEGER: 2
 ````
-equivament to that.(I've separteade baseOID from Index)
+equivalent to that.(I've separated baseOID from Index)
 ````
 BaseOID[1.3.6.1.2.1.4.24.7.1.7]+ INDEX[.1.4.0.0.0.0.0.2.0.0.1.4.10.0.2.2] = INTEGER: 2
 ````
