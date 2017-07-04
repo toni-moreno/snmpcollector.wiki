@@ -17,3 +17,5 @@
 - Export
 ## [TroubleShooting](https://github.com/toni-moreno/snmpcollector/wiki/Troubleshooting)
 
+## [Examples](https://github.com/toni-moreno/snmpcollector/wiki/Examples)
+- [Cisco Catalyst](https://github.com/toni-moreno/snmpcollector/wiki/Example:-Configuring-Cisco-Catalyst-Switch)
