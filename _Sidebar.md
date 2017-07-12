@@ -19,3 +19,4 @@
 
 ## [Examples](https://github.com/toni-moreno/snmpcollector/wiki/Examples)
 - [Cisco Catalyst](https://github.com/toni-moreno/snmpcollector/wiki/Example:-Configuring-Cisco-Catalyst-Switch)
+## [Public Template DB](https://github.com/toni-moreno/snmpcollector/wiki/Public-Device---Dashboard-templates)
