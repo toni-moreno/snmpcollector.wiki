@@ -14,8 +14,8 @@ From this page you will be able to download a definition and a dashboard from so
 
 ## Template List
 
-| SnmpCollector Template | Grafana Template | Description |
--------------------------|------------------|-------------|
-|[SnmpCollector Template](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/snmpcollector_LINUX_BASED_DEVICE_20170712.json) | [Grafana Template](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/Grafana_LINUX%20BASED_DEVICE-20170712.jsonhttps://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/Grafana_LINUX%20BASED_DEVICE-20170712.json)| This template will get cpu/memory/disk/fs/netio metrics from any Linux based devices with a net-snmp agent running on it, most linux based appliances will work with this templates ![linux](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/templates/linux_based_device/linux_based_devices_screenshot.JPG?raw=true)|
+|Product| SnmpCollector Template | Grafana Template | Detailed Description |
+|-------|------------------------|------------------|----------------------|
+|Linux based Devices|[Linux SnmpCollector Template](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/snmpcollector_LINUX_BASED_DEVICE_20170712.json) | [Linux Grafana Template](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/Grafana_LINUX%20BASED_DEVICE-20170712.jsonhttps://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/templates/linux_based_device/Grafana_LINUX%20BASED_DEVICE-20170712.json)| This template will get cpu/memory/disk/fs/netio metrics from any Linux based devices with a net-snmp agent running on it, most linux based appliances will work with these templates ![linux](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/templates/linux_based_device/linux_based_devices_screenshot.JPG?raw=true)|
 
  
