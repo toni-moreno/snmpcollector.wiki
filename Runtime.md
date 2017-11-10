@@ -5,9 +5,6 @@ On the device list you will see if device is active ![devactive](https://github.
 
 ![Device List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_list.jpg)
 
-On the eye icon you will see both state and number of measurements/metrics configured on that device 
-
-![Device Basic Stats](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_list_host_info.jpg)
 
 ## System description
 
