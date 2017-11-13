@@ -3,7 +3,7 @@
 SNMPCollector has an embedded online device state and data measurement viewer, which help us to monitor how data has been gathered for each device.
 On the device list you will see if device is active ![devactive](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/active_button.JPG) or have been stoped ![devnotactive](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/desactived_button.JPG) by the administrator. You can also see if there is any connectivity problems ![notconnected](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/notConnected_button.JPG)
 
-![Device List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_listt.JPG)
+![Device List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_list.jpg)
 
 
 ## System description
