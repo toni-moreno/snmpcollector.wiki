@@ -168,7 +168,7 @@ You will be prompted to insert valid credentials.
 
 Once logged you will see the main Runtime view with a list of devices and it's state.
 
-![after_login](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Login/first_view_on_login.jpg)
+![after_login](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Login/first_view_on_login.JPG)
 
 _snmpcollector has not yet support for different users with customized Access control , right now It has only one administrative user that can be customized into the [database] config.toml section with full access to all devices, configurations, runtime , console_
 
