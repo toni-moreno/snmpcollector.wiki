@@ -38,7 +38,7 @@ The SnmpCollector Metric engine computes all its data and sent them as floating 
 
 ## About STRINGEVAL Metrics
 
-The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here ![MANUAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md).
+The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here [EXPRESSION TUTORIAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
 
 ### Usable Variables
 
