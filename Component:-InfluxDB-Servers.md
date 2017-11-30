@@ -32,6 +32,7 @@ DB| InfluxDB database's Name
 User| Username with `WRITE` privileges on selected InfluxDB database
 Password| Password of related User
 Retention Policy| Database retention policy name
+Timestamp Precision| Time units of the Timestamp
 Timeout| Connection timeout
 User Agent| HTTP user agent sent to the database backend ( useful to debug input data from de backend view), if not set the agent will send as user agent _snmpCollector-`<InstanceID>`_ (from the [general] config.toml section)
 Description| Some useful description to administrators
@@ -44,3 +45,6 @@ Until the user doesn't set up any database, an internal `dummy server` is create
 SnmpCollector is able to send its own stats to InfluxDB: it will look for an InfluxDB Server named "default" to use as output backend, if it doesn't exist It will send over the `Dummy Server`.
 
 (Pending define default and dummy influxservers)
+
+### Multi edit in Influx Servers
+
