@@ -2,7 +2,7 @@
 
 ## What is SnmpCollector
 
-SnmpCollector is an Open Source tool and  is full featured Generic SNMP data collector with Web Administration Interface which has as main goal simplify  the configuration for getting data from any  device witch snmp protocol support and send resulting data to a influxdb.
+SnmpCollector is an Open Source tool and  is full featured Generic SNMP data collector with Web Administration Interface which has as main goal simplify  the configuration for getting data from any  device which snmp protocol support and send resulting data to a influxdb.
 
 ## Features
 
@@ -195,6 +195,7 @@ All components are listed with a table. The list view allows the user to add/mod
 - ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG) New Item: Allows the user enter into parameters form to create a new component
 - ![Filter Input](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/filter_input_button.JPG) Filter: Allows the user filter all columns. _Note_: it accepts regex expressions
 - ![Remove Item](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/remove_button.JPG) Remove Item: Allows the user  to remove selected item. When it is clicked it will show to the user elements that would be affected if the item is removed.
+- ![Enable Edit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/enable_edit_button.jpg) Enable Edit: Allows the user to select different items and remove or change properties of them.
 - ![Items per page](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/items_per_page_button.JPG) Items per page: select the maximum items shown at same page
 
 
