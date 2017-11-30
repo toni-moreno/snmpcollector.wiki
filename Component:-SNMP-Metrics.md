@@ -36,6 +36,25 @@ Description | any useful discretion to understand data gathered for this metric 
 _**Notes**_:
 The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
 
+## About STRINGEVAL Metrics
+
+The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here ![MANUAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md).
+
+### Usable Variables
+
+What variables could I use on  my expressions?, Here the variables 
+
+Variable| Description
+----------------|----------------
+FieldNames| Any of the fieldNames placed on the same measurement
+NF| especial variable that could be used to get the "number of fields" in the measurement (as in AWK)
+NR| especial variable that could be used to get the "number of rows" in the measurement , on scalar/value measurements, NR will be always 1 . On tabular/Indexed measurements NR will be the current number of rows (after filters applied) 
+Catalog Vars| Any of the defined variables in the catalog
+
+### About Check 
+
+When defining a new STRINGEVAL metric, the formula in extra data is stored on the configuration database but not evaluated yet since it needs to be placed into a measurement to check if expression its ok (validating all variables used in the expression are in the before table
+
 ## Examples
 
 ### A.Creating new StringEval Metric
@@ -43,15 +62,15 @@ The SnmpCollector Metric engine computes all its data and sent them as floating 
 
 Let's create a SNMP Metric that computes the `TotalOctets` on each port. The formula follows as:
 ````
-TotalOctets = (ifHCInOctets + ifHCOutOctets)
+TotalOctets = (InBytes + OutBytes)
 ````
 
 #### A.1 Add needed metrics to get our new string eval metric:
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
-ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
-ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
+ifHCInOctets|InBytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
+ifHCOutOctets|OutBytes|.1.3.6.1.2.1.31.1.1.1.10|COUNTER64| |false|0|0|false
 
 
 #### A.2 Add `TotalOctets` metric:
@@ -67,9 +86,9 @@ The SNMP Metric list must be like:
 
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
-ifHCInUcastPkts|In.packets|.1.3.6.1.2.1.31.1.1.1.7|COUNTER64| |false|0|0|false
-ifHCInOctets|In.bytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
-TotalOctets|TotalOctets| |STRINGEVAL|ifHCInOctets + ifHCOutOctets| |0|0|false
+ifHCInOctets|InBytes|.1.3.6.1.2.1.31.1.1.1.6|COUNTER64| |false|0|0|false
+ifHCOutOctets|OutBytes|.1.3.6.1.2.1.31.1.1.1.10|COUNTER64| |false|0|0|false
+TotalOctets|TotalOctets| |STRINGEVAL|InBytes + OutBytes| |0|0|false
 
 ### B. Creating new StringParser Metric
 
