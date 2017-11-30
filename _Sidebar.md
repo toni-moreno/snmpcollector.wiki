@@ -1,5 +1,6 @@
 # [SNMPCollector](https://github.com/toni-moreno/snmpcollector/wiki/)
 ## [Components](https://github.com/toni-moreno/snmpcollector/wiki#available-components)
+- [Variable-Catalog](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Variable-Catalog) 
 - [Influx Servers](https://github.com/toni-moreno/snmpcollector/wiki/Component:-InfluxDB-Servers) 
 - [OID Conditions](https://github.com/toni-moreno/snmpcollector/wiki/Component:-OID-Conditions) 
 - [SNMP Metrics](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Metrics)
