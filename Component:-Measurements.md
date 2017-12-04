@@ -115,7 +115,7 @@ Multi edit has 2 options: Remove and Change property
 
 Property| Type| Options/Values
 ----------------|----------------|----------------
-IndexTag| Input| Tag Name (sring)
+IndexTag| Input| Tag Name (string)
 IndexAsValue| Selector| True/False
 
 ## Measurement configuration Examples
