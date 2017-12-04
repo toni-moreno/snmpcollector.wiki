@@ -25,8 +25,8 @@ Config Parameter| Description
 ID| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
 FieldName | Set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
 IsTag|If true data will be sent as a Influxdb "TAG". (default is false)
-BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li></ul>
+BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
 GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
 Scale| if set (as a floating point value) computed data will be scaled before sent.
@@ -46,10 +46,10 @@ Multi edit has 2 options: Remove and Change property
 
 Property| Type| Options/Values
 ----------------|----------------|----------------
-DataSrcType|Selector|INTEGER,Integer32,Gauge32,UInteger32,Unsigned32,Counter32,Counter64,TimeTicks,OCTETSTRING,IpAddress,TIMETICKS,COUNTER32,COUNTER64,COUNTERXX,HWADDR,STRINGPARSER,STRINGEVAL,CONDITIONEVAL
+DataSrcType|Selector|<br/><li>INTEGER,Integer32,Gauge32,UInteger32,Unsigned32,Counter32,Counter64</li><li>TimeTicks,OCTETSTRING,IpAddress,TIMETICKS,COUNTER32,COUNTER64,COUNTERXX</li><li>HWADDR,STRINGPARSER,STRINGEVAL,CONDITIONEVAL</li></ul>
 Scale| Input| Any number
 Shift| Input| Any number
-* IsTag| Selector | True / False 
+IsTag| Selector | True / False 
 
 ## About STRINGEVAL Metrics
 
