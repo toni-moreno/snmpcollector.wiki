@@ -79,3 +79,36 @@ As the user is editing or adding a new Device it a Custom Filter can be created 
 To access, click on "Filter Connection" button and the form will shown up.
 
 For more information, check Component: Custom Filters
+
+### Multi edit in SNMP Devices
+
+Multi edit has 3 options: Remove,Change property or Append Property
+
+1. Remove: Allows to remove all the selected items
+
+2. Change property: Allows to change the selected property of all the selected items. The properties are the same defined in the configuration.
+
+Property| Type| Options/Values
+----------------|----------------|----------------
+Active| Selector| True /False
+LogLevel| Selector | Panic/ Fatal/ Error/ Warning/ Info /Debug 
+Concurrent Gather| Selector| True /False
+Disable Bulk| Selector| True /False
+SNMPDebug| Selector| True /False
+Timeout| Input| Time in seconds
+Retries| Input | Any number
+Freq| Input| Any number in Hz
+Max Repetitions| Input| Any number 
+Device Tag Name| Input| Any strin
+MeasurementGroup| Selector| List of all measurement groups
+MeasFilters| Selector| List of all the filters
+ExtraTags| Input| Any tag (string)
+
+3. Append Property: Allows to append a new measurement, filter o extra tags in the selected devices.
+
+Property| Type| Options/Values
+----------------|----------------|----------------
+MeasurementGroup| Selector| List of all measurement groups
+MeasFilters| Selector| List of all the filters
+ExtraTags| Input| Any tag (string)
+
