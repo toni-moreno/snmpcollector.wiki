@@ -26,3 +26,9 @@ The Create/Modify form will show up:
 ID| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as, should be unique in the database
 Measurements| A list of measurement id's
 Description| A description text for the  measurement group.
+
+### Multi edit in Measurement Groups
+
+Multi edit has 1 option: Remove
+
+1. Remove: Allows to remove all the selected items
