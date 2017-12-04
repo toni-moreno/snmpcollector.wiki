@@ -176,6 +176,7 @@ _snmpcollector has not yet support for different users with customized Access co
 
 Component | Description
 ----------|------------
+[Variable Catalog](https://github.com/toni-moreno/snmpcollector/wiki/Component:-Variable-Catalog) | Add/edit/view Variables to use on STRINGEVAL metric type
 [Influx Servers](https://github.com/toni-moreno/snmpcollector/wiki/Component:-InfluxDB-Servers) | Add/edit/view InfluxDB servers to store data
 [OID Conditions](https://github.com/toni-moreno/snmpcollector/wiki/Component:-OID-Conditions) | Add/edit/view OID queries with some conditions to be applied on Metrics and Filters
 [SNMP Metrics](https://github.com/toni-moreno/snmpcollector/wiki/Component:-SNMP-Metrics) | Add/edit/view Metrics you want to collect
