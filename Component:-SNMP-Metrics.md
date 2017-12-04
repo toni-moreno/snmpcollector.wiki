@@ -36,6 +36,21 @@ Description | any useful discretion to understand data gathered for this metric 
 _**Notes**_:
 The SnmpCollector Metric engine computes all its data and sent them as floating point values to the database, except for tags that will be sent as text strings
 
+### Multi edit in SNMP Metrics 
+
+Multi edit has 2 options: Remove and Change property
+
+1. Remove: Allows to remove all the selected items
+
+2. Change property: Allows to change the selected property of all the selected items. The properties are the same defined in the configuration.
+
+Property| Type| Options/Values
+----------------|----------------|----------------
+DataSrcType|Selector|INTEGER,Integer32,Gauge32,UInteger32,Unsigned32,Counter32,Counter64,TimeTicks,OCTETSTRING,IpAddress,TIMETICKS,COUNTER32,COUNTER64,COUNTERXX,HWADDR,STRINGPARSER,STRINGEVAL,CONDITIONEVAL
+Scale| Input| Any number
+Shift| Input| Any number
+* IsTag| Selector | True / False 
+
 ## About STRINGEVAL Metrics
 
 The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here [EXPRESSION TUTORIAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
@@ -105,3 +120,4 @@ We need to capture the RPM speed, so we define the capture group as: `.*: *([0-9
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
 Infoblox_FanState1|fanState1| |STRINGPARSER| `.*: *([0-9]*)* *RPM` | |0|0|false
+1. > 
