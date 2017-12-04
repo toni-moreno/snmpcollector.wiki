@@ -99,7 +99,7 @@ Timeout| Input| Time in seconds
 Retries| Input | Any number
 Freq| Input| Any number in Hz
 Max Repetitions| Input| Any number 
-Device Tag Name| Input| Any strin
+Device Tag Name| Input| Any string
 MeasurementGroup| Selector| List of all measurement groups
 MeasFilters| Selector| List of all the filters
 ExtraTags| Input| Any tag (string)
