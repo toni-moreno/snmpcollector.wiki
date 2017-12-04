@@ -6,7 +6,7 @@ The variable catalog let us to define variable names ( and its default values if
 
 available Variables are shown as table. This will appear every time you navigate from menu.
 
-![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_list.jpg)
+![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/variable_catalog_list.JPG)
 
 
 ## Add/Edit Variables to the catalog
