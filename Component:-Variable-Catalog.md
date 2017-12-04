@@ -3,8 +3,7 @@
 The variable catalog let us to define variable names ( and its default values if not redefined before) to use on STRINGEVAL metric types, These variables could be redefined on each device maintaining the metric formula definition across devices.
 
 ## View
-
-available Variables are shown as table. This will appear every time you navigate from menu.
+Available Variables are shown as table. This will appear every time you navigate from menu.
 
 ![variable_catalog](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/variable_catalog_list.JPG)
 
@@ -17,7 +16,7 @@ available Variables are shown as table. This will appear every time you navigate
 
 The Create/Modify form will show up:
 
-![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
+![Edit_variables](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/variable_catalog_edit.JPG)
 
 ### Configuration Parameters
 
