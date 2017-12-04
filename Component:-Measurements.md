@@ -105,6 +105,18 @@ And the output result will be
 ````
 0.0.0.0 -> 10.0.2.2
 ````
+### Multi edit in Measurements
+
+Multi edit has 2 options: Remove and Change property
+
+1. Remove: Allows to remove all the selected items
+
+2. Change property: Allows to change the selected property of all the selected items. The properties are the same defined in the configuration.
+
+Property| Type| Options/Values
+----------------|----------------|----------------
+IndexTag| Input| Tag Name (sring)
+IndexAsValue| Selector| True/False
 
 ## Measurement configuration Examples
 
