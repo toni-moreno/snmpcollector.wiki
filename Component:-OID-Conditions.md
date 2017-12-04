@@ -32,6 +32,12 @@ Condition Type| (Only applied on `Multiple: false`) All possible conditions <br/
 Condition Value| the number or regex will apply to filter result from queried SNMP OID's 
 Description| Some useful description to administrators
 
+### Multi edit in OID Conditions
+
+Multi edit has 1 option: Remove 
+
+1. Remove: Allows to remove all the selected items
+
 ## Examples: 
 
 ### A. Creating new Multiple OID Condition
@@ -55,6 +61,7 @@ cond_if_status_if_eth|true|cond_if_name_match_eth && cond_if_status_up||
 #### A.3 Result
 
 The OID Condition list must be like:
+
 ID|Is Multiple|OIDCond|CondType|CondValue
 --|-----------|-------|--------|----------
 cond_if_status_up|false|.1.3.6.1.2.1.2.2.1.8|neq|1
