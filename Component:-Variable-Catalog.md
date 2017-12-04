@@ -32,3 +32,17 @@ Description| Some useful description to administrators
 ### Variable Redefinition
 
 All variables could be redefined on the host definition as "Device Variables" with its custom value , if not redefined but used on any of the measurements defined in the device the default value will be taken.
+
+### Multi edit in Variable Catalog
+
+Multi edit has 2 options: Remove and Change property
+
+1. Remove: Allows to remove all the selected items
+
+2. Change property: Allows to change the selected property of all the selected items. The properties are the same defined in the configuration.
+
+Property| Type| Options/Values
+----------------|----------------|----------------
+Type| Input| Type of the new variable
+Value| Input| Value of the new variable
+
