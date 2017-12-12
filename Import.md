@@ -1,3 +1,5 @@
+# IMPORTING A FILE
+
 To import a file the option "Import" in the menu will be used.
 
 ![Menu import](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/DataManagement/import-export-select.jpg)
