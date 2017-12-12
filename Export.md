@@ -28,14 +28,23 @@ The recursive option allows the user to select one field and export all their ch
 
 Example of recursive:
 
-We will select linux_cpu measurement for the example. This measurement has 4 metrics associated, so if we use recursive option it will follow the next tree:
+The recursive option allows the user to export related components and their own childrens.
 
+* Example of recursive option:
 
+We have defined the measurement linux_cpu with 4 metricss. If we use the recursive option when we select linux_cpu we will export all the childrens with it.
 
-And the result of the export will be the following:
+The following tree is how it works:
+```
+linux_cpu
+│   linux_cpu_used_percent
+│   linux_cpu_idle_percent
+│   linux_cpu_system_percent
+│   linux_cpu_user_percent
+```
+And this is the result we obtain when we export the file at the end:
 
-![Imagen rec](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/DataManagement/recursive.jpg)
-
+![Img recursive](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/DataManagement/recursive.jpg)
 ## 4. Export:
 
 ![Imagen final expoort](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/DataManagement/export-file-4.jpg)
