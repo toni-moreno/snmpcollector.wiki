@@ -24,4 +24,11 @@ Download Log File | Download the log file related with device
 
 ![Meas Online data](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_measurement_data_explorer.JPG)
 
+
+Tooltip detail of one metric:
+
+![Meas Detailed Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_metric_definition_info.JPG)
+
+Tooltip detail of one metric value:
+
 ![Meas Detailed Info](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Runtime/runtime_device_data_tooltip_detail.JPG)
