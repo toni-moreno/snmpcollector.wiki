@@ -211,5 +211,5 @@ Component | Description
 
 Component | Description
 ----------|------------
-Import| Allows the user import data from file
-Export| Allows the user export data from different components
+[Import](https://github.com/toni-moreno/snmpcollector/wiki/Import)| Allows the user import data from file
+[Export](https://github.com/toni-moreno/snmpcollector/wiki/Export)| Allows the user export data from different components
