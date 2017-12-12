@@ -26,10 +26,6 @@ All the selected files will be shown in the menu. The user can select other type
 
 The recursive option allows the user to select one field and export all their children associated
 
-Example of recursive:
-
-The recursive option allows the user to export related components and their own childrens.
-
 * Example of recursive option:
 
 We have defined the measurement linux_cpu with 4 metricss. If we use the recursive option when we select linux_cpu we will export all the childrens with it.
