@@ -14,8 +14,8 @@
 - [Runtime](https://github.com/toni-moreno/snmpcollector/wiki/Runtime)
 
 ## [Data management](https://github.com/toni-moreno/snmpcollector/wiki#data-management-component)
-- Import
-- Export
+- [Import](https://github.com/toni-moreno/snmpcollector/wiki/Import)
+- [Export](https://github.com/toni-moreno/snmpcollector/wiki/Export)
 ## [TroubleShooting](https://github.com/toni-moreno/snmpcollector/wiki/Troubleshooting)
 
 ## [Examples](https://github.com/toni-moreno/snmpcollector/wiki/Examples)
