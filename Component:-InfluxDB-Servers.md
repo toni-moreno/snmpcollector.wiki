@@ -23,7 +23,7 @@ The Create/Modify form will show up:
 
 These are the following parameters, that let you create an HTTP based InfluxDB Connection
 
-Variable Settings| Config Parameter| Description
+Type of Settings| Config Parameter| Description
 -----------------|-----------------|-----------------
 Server settings| ID| Text String that uniquely identify the influxdb connection
 | | Host| The hostname/IP to connect
