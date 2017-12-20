@@ -23,19 +23,19 @@ The Create/Modify form will show up:
 
 These are the following parameters, that let you create an HTTP based InfluxDB Connection
 
-Config Parameter| Description
-----------------|----------------
-ID| Text String that uniquely identify the influxdb connection
-Host| The hostname/IP to connect
-Port| The port to connect
-DB| InfluxDB database's Name
-User| Username with `WRITE` privileges on selected InfluxDB database
-Password| Password of related User
-Retention Policy| Database retention policy name
-Timestamp Precision| Time units of the Timestamp
-Timeout| Connection timeout
-User Agent| HTTP user agent sent to the database backend ( useful to debug input data from de backend view), if not set the agent will send as user agent _snmpCollector-`<InstanceID>`_ (from the [general] config.toml section)
-Description| Some useful description to administrators
+Variable Settings| Config Parameter| Description
+-----------------|-----------------|-----------------
+Server settings| ID| Text String that uniquely identify the influxdb connection
+| | Host| The hostname/IP to connect
+| | Port| The port to connect
+| | Timeout| Connection timeout
+Database settings| DB| InfluxDB database's Name
+| | User| Username with `WRITE` privileges on selected InfluxDB database
+| | Password| Password of related User
+| | Retention Policy| Database retention policy name
+| | Timestamp Precision| Time units of the Timestamp
+Extra settings| User Agent| HTTP user agent sent to the database backend ( useful to debug input data from de backend view), if not set the agent will send as user agent _snmpCollector-`<InstanceID>`_ (from the [general] config.toml section)
+| | Description| Some useful description to administrators
 
 ### Dummy Server 
 
