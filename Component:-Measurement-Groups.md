@@ -21,11 +21,11 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
-  Config Parameter| Description
-----------------|----------------
-ID| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as, should be unique in the database
-Measurements| A list of measurement id's
-Description| A description text for the  measurement group.
+Type of settings|Config Parameter| Description
+----------------|-----------------|-----------------
+MeasurementGroups settings|ID| Text String that uniquely identify the measurement group recommended use the Product/Device Name/model as, should be unique in the database
+||Measurements| A list of measurement id's
+Extra settings|Description| A description text for the  measurement group.
 
 ### Multi edit in Measurement Groups
 
