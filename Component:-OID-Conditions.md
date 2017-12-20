@@ -23,14 +23,14 @@ The Create/Modify form will show up:
 
 These are the following parameters, that let you create an HTTP based InfluxDB Connection
 
-Config Parameter| Description
-----------------|----------------
-ID| Text String that uniquely identify the OIDCondition
-Host| Select if the OID must apply multiple or not: <ul><li> `true`: apply logical syntax with existing OIDs Conditions </li> <li> `false`: apply the set condition on OID query</li></ul>
-OID/OID Condition| Depending on isMultiple value: <ul><li>Base OID to get data from</li><li>Logical syntax using existing OID Conditions
-Condition Type| (Only applied on `Multiple: false`) All possible conditions <br/><br/><ul><li><strong>neq</strong>: returns true if value is equal (number evaluation)</li><li><strong>nlt</strong>:returns true if value is less than (number evaluation)</li><li><strong>ngt</strong>:returns true if value is greather than (number evaluation)</li><li><strong>nge</strong>:returns true if value is greater or equal than (number evaluation)</li><li><strong>nle</strong>:returns true if value is less or equal  (number evaluation)</li><li><strong>match</strong>:returns true if value match (regex string evaluation)</li><li><strong>nomatch</strong>:returns true if value not match (regex string evaluation)</li></ul>
-Condition Value| the number or regex will apply to filter result from queried SNMP OID's 
-Description| Some useful description to administrators
+Type of settings|Config Parameter| Description
+----------------|----------------|----------------
+Basic settings|ID| Text String that uniquely identify the OIDCondition
+||IsMultiple| Select if the OID must apply multiple or not: <ul><li> `true`: apply logical syntax with existing OIDs Conditions </li> <li> `false`: apply the set condition on OID query</li></ul>
+OID Condition settings|OID/OID Condition| Depending on isMultiple value: <ul><li>Base OID to get data from</li><li>Logical syntax using existing OID Conditions
+||Condition Type| (Only applied on `Multiple: false`) All possible conditions <br/><br/><ul><li><strong>neq</strong>: returns true if value is equal (number evaluation)</li><li><strong>nlt</strong>:returns true if value is less than (number evaluation)</li><li><strong>ngt</strong>:returns true if value is greather than (number evaluation)</li><li><strong>nge</strong>:returns true if value is greater or equal than (number evaluation)</li><li><strong>nle</strong>:returns true if value is less or equal  (number evaluation)</li><li><strong>match</strong>:returns true if value match (regex string evaluation)</li><li><strong>nomatch</strong>:returns true if value not match (regex string evaluation)</li></ul>
+||Condition Value| the number or regex will apply to filter result from queried SNMP OID's 
+Extra settings|Description| Some useful description to administrators
 
 ### Multi edit in OID Conditions
 
