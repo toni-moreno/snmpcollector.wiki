@@ -22,7 +22,7 @@ The Create/Modify form will show up:
 
 These are the following parameters, that let you create an usable Variable 
 
-Config Parameter| Type of settings| Description
+Type of settings|Config Parameter| Description
 ----------------|----------------|----------------
 Variable settings| ID| Text String that uniquely identify the variable ( and will be placed on STRINGEVAL formulas)
 | |type|The type of the variable ( STRINGEVAL could be used to generate numbers as well as strings, as the evaluation engine let us a lot of expresions see !  [EVALUATION MANUAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
