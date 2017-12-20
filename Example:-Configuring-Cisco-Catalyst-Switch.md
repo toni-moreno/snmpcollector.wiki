@@ -42,8 +42,8 @@ In order to give more generic information, we will define the following extended
 
 Metric Name | Formula | Indexed 
 ----------------|---------------- | ----------------
-InputUtilization| (ifHCInOctets/ifHighSpeed) * 800 |  | ifName 
-OutputUtilization | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | .1.3.6.1.2.1.31.1.1.1.10 | ifName
+InputUtilization| ((ifHCInOctets * 8)/(ifHighSpeed * 1000000)) * 100 | .1.3.6.1.2.1.31.1.1.1.10 | ifName 
+OutputUtilization | ((ifHCOutOctets * 8)/(ifHighSpeed * 1000000)) * 100 | .1.3.6.1.2.1.31.1.1.1.10 | ifName
 ciscoMemoryPool_utilization_percent | (ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | .1.3.6.1.2.1.31.1.1.1.15 | ifName
 
 <p align="center">
@@ -86,8 +86,8 @@ Once you get all your basic metrics, it is time to configure the extended ones:
 
 ID | Field Name | IsTag | DataSrcType | GetRate | Base OID/Extradata | Scale | Shift | 
 ---|----------- | ----------- | ----- | ------------------ | ------- | ----- | ----- |
-InputUtilization| InputUtilization | false | STRINGEVAL | -- | (ifHCInOctets/ifHighSpeed) * 800 | 0 | 0 
-OutputUtilization | OutputUtilization | false | STRINGEVAL | -- | (ifHCOutOctets/ifHighSpeed) * 800 IF-MIB | 0 | 0
+InputUtilization| InputUtilization | false | STRINGEVAL | -- | ((ifHCInOctets * 8)/(ifHighSpeed * 1000000)) * 100 | 0 | 0 
+OutputUtilization | OutputUtilization | false | STRINGEVAL | -- | ((ifHCOutOctets * 8)/(ifHighSpeed * 1000000)) * 100 | 0 | 0
 Cisco_ciscoMemoryPool_utilization_percent | memUtilization | false | STRINGEVAL | -- |(ciscoMemoryPoolUsed/ciscoMemoryPoolFree+ciscoMemoryPoolUsed) * 100 | 0 | 0
 
 <p align="center">
