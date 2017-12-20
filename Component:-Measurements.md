@@ -21,17 +21,18 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
-  Config Parameter| Description
-----------------|----------------
-ID| Text String that uniquely identify the measurement recommended use the MIB Name prefixed/suffixed with some other string data we can easily identify (as manufacturer or model) that will help us to look in the Measurement config section, should be unique in the database
-Name|This will be the Measurement name created in the Database when sending data, will let us to query data with  "SELECT * from <Name>..."
-GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group arbitrary scalar metrics.</li><li><strong>(snmp Table) Direct Indexed Tag</strong>: in this mode you will be able to group tabular based data and the specified BaseIndex will give us the TAG name to identify any table row.</li><li><strong>(snmp Table) Indirect Indexed Tag </strong>: in  this mode you will  be able to group tabular based data but we need get TAG name from other table so will need 2 different OID's de IndexOID and de TagOID ( from other table)</li></ul>
-IndexOID| (only required for SNMP Table based data) The OID will be queried to get row Tag Values of the table.
-TagOID|(only required for SNMP indirect Tag based data) the OID will be queried to get TAG value names from other table.
-IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
-IndexTAGFormat|(only required for SNMP Table based data) enable custom format for TAGS based on parameters from values and indexes from IndexOID ( parameters as $IDX1 and $VAL1) or TagOID when measurement is defined as indirect indexes defined ( parameters $IDX2 and $VAL2). <br/> Default format is $VAL1 for direct indexed tables and $VAL2 for indirect indexed.<br/> example: `[$IDX1]-$VAL1` will be sent as tag a "[2]-eth2 (see IndexTagFormat below for more detailed info) "   
-IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
-Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result cooked or captured is `0`</li><ul>
+Type of settings|Config Parameter| Description
+----------------|----------------|----------------
+Core settings|ID| Text String that uniquely identify the measurement recommended use the MIB Name prefixed/suffixed with some other string data we can easily identify (as manufacturer or model) that will help us to look in the Measurement config section, should be unique in the database
+||Name|This will be the Measurement name created in the Database when sending data, will let us to query data with  "SELECT * from <Name>..."
+Measurement settings|GetMode|<ul><li><strong>value</strong>: in  this mode you will be able to group arbitrary scalar metrics.</li><li><strong>(snmp Table) Direct Indexed Tag</strong>: in this mode you will be able to group tabular based data and the specified BaseIndex will give us the TAG name to identify any table row.</li><li><strong>(snmp Table) Indirect Indexed Tag </strong>: in  this mode you will  be able to group tabular based data but we need get TAG name from other table so will need 2 different OID's de IndexOID and de TagOID ( from other table)</li></ul>
+||IndexOID| (only required for SNMP Table based data) The OID will be queried to get row Tag Values of the table.
+||TagOID|(only required for SNMP indirect Tag based data) the OID will be queried to get TAG value names from other table.
+||IndexTAG| (only required for SNMP Table based data) the tag name will be sent to distinguish among different rows.
+||IndexTAGFormat|(only required for SNMP Table based data) enable custom format for TAGS based on parameters from values and indexes from IndexOID ( parameters as $IDX1 and $VAL1) or TagOID when measurement is defined as indirect indexes defined ( parameters $IDX2 and $VAL2). <br/> Default format is $VAL1 for direct indexed tables and $VAL2 for indirect indexed.<br/> example: `[$IDX1]-$VAL1` will be sent as tag a "[2]-eth2 (see IndexTagFormat below for more detailed info) "   
+||IndexAsValue| (only required for SNMP Table based data) if true we will send TagValue direct from  the numeric Index (useful with tables without string names -- Some IBM disk arrays has this kind of tables--)
+||Fields| A list of metricID which will be part of this measurement and what to do with the value.<br/><br/><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result cooked or captured is `0`</li><ul>
+Extra settings|Description|Some useful description to administrators
 
 _**Notes**_:
 We recommend to set all indexed metrics on a same measurement, this will reduce the polling time to create the index or filters.
