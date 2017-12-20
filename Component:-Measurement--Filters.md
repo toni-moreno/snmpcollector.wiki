@@ -19,14 +19,14 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
- Config Parameter| Description
-----------------|----------------
-ID| Text String for each
-MeasurementID| The measurement on which filter could be applied if selected in the device.
-Filter Type| <ul><li>OID Condition</li><li>File Condition</li><li>Custom Filter</li></ul>
-File Name|Depending on Filter Type: <ul><li>File: the file name by example ("my_filer_file_for_device_xxxxx.txt")</li><li>OID Condition: ID of defined OID Condition </li><li>Custom Fiter: ID of defined Custom Filter</li></ul>
-Enable Alias|(Only apply on the File Filter or Custom Filter type) after filtering it takes 2on column if defined as a TAG for the measurement better than the original name (in the first column)
-
+Type of settings| Config Parameter| Description
+----------------|-----------------|-----------------
+Core settings|ID| Text String for each
+||MeasurementID| The measurement on which filter could be applied if selected in the device.
+Filter settings|Filter Type| <ul><li>OID Condition</li><li>File Condition</li><li>Custom Filter</li></ul>
+||File Name|Depending on Filter Type: <ul><li>File: the file name by example ("my_filer_file_for_device_xxxxx.txt")</li><li>OID Condition: ID of defined OID Condition </li><li>Custom Fiter: ID of defined Custom Filter</li></ul>
+||Enable Alias|(Only apply on the File Filter or Custom Filter type) after filtering it takes 2on column if defined as a TAG for the measurement better than the original name (in the first column)
+Extra settings|Description|Useful description for the administrator
 ### Multi edit in Measurement Filters 
 
 Multi edit has 1 option: Remove
