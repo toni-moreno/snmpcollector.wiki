@@ -15,10 +15,14 @@ On the device list you will see if device is active ![devactive](https://github.
 Operation|Description
 ---------|-----------
 SNMP State | Enable or disable online the selected SNMP Device
+Force Gather| Execute a Complete Gathering process,  useful for testing on not active devices or force again
 SNMP Debug | Enable or disable SNMP Debugging
 Log Level | Change Log level online
 Force Flt Update | Force filter update on the next poll
 Download Log File | Download the log file related with device
+Force SNMP Reset (soft) | only restarts snmp connection for current established measurements and  with current indexed states an filter states. 
+Force SNMP Reset (hard) | stop all snmp communications and restart them again, remap again all measurement map, indexes in the same way a restart is done.
+
 
 ## Measurement online data
 
