@@ -25,7 +25,7 @@ Type of settings|Config Parameter| Description
 Core settings|ID| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
 ||FieldName | Set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
 Metric settings|DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) 
-||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li></ul>
+||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li><li>(Cooked type) MULTI-STRINGPARSER  (generates multiple fields or tags from an snmp returned string and an Regular expression with multiple capturing groups)</li></ul>
 ||BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 ||ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
 ||GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
@@ -50,6 +50,43 @@ DataSrcType|Selector|<br/><li>INTEGER,Integer32,Gauge32,UInteger32,Unsigned32,Co
 Scale| Input| Any number
 Shift| Input| Any number
 IsTag| Selector | True / False 
+
+## About MULTISTRINGPARSER Metrics
+
+From 0.7.6 version , there is  a new metric type and the first capable to generate more than one field/tag with only one metric definition.
+Will parse data with regex with capturing groups and each capture group will be attached to a definition  ITEM, each definition ITEM will generate a Field or a Tag. We assume that the origin got data from devices are readable strings.
+
+Configuration will be placed in:
+
+- __FieldName:__ Comma separated value of ITEM definitions
+- __ExtraData:__ Regular expression with multiple capturing groups 
+
+by example:
+
+- __FieldName:__ `F|field_name_1|CONV1,F|field_name_2|CONV2,T|tag_name1|CONV3`
+- __ExtraData:__ `'([^;]*);([^;]*);([^;]*);' <-regexp`
+
+Is necessary configure as many ITEMS as capturing groups.
+
+Each ITEM  in  the FieldName needs for 3 parameters before to be sent.
+
+`TYPE|NAME|CONVERSION`
+
+configuration| what means
+-------------|------------
+TYPE| F = Field , T = Tag ( this parameter invalidates the use of isTag flag in the metric definition)
+NAME|Field/Tag Name will be sent to the InfluxDB
+CONVERSION| how should evaluate the returned string? possible values (STR|INT|FP|BL)
+
+Fields/Tag definitions will be evaluated as:
+
+CONVERSORS |  Conversion type (from String)
+--------|---------------------------------------
+STR | to maintain as string ( no conversion will be done)
+INT| to convert as and 64bits integer
+FP| to convert as and 64 bits floating point
+BL| to convert as a boolean
+
 
 ## About STRINGEVAL Metrics
 
