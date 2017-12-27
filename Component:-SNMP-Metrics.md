@@ -51,6 +51,38 @@ Scale| Input| Any number
 Shift| Input| Any number
 IsTag| Selector | True / False 
 
+## About BIT STRING and BIT STRING CHECK Metric Type
+
+From 0.7.2 version , there is the way to get data from BIT STRING OID's.  BITS is a pseudo data type that specifies a collection of labelled bits as explained here !(https://www.webnms.com/snmp/help/snmpapi/snmpv3/using_mibs_in_applns/bits_datatype.html)
+
+If you want config a BIT STRING you should also provide the bit->label comma separated array, in the ExtraData Field.
+
+By example:`sunday(0), monday(1), tuesday(2), wednesday(3), thursday(4), friday(5), saturday(6)`
+
+if data got on the snmpquery is this bitstring , The output will be an concatenated labeled array sent as and string to the influxDB.
+Examples:
+
+Snmp query Out |  value sent 
+---------------|---------------
+'011001B' | "monday,tuesday,saturday"
+'100001B'| "sunday,saturday"
+'010000B'| "monday"
+'01B' | "monday"
+
+If we would like to know only if certain bit has been check  we can use the Cooked Type BIT STRING CHECK "BITSCHECK". Suppose you can get with a BIT STRING the state of one device and the bit,label map is
+
+bit number|label
+------|-----
+0|up
+1|down
+2|restoring
+3|failed
+
+You can check if the device is ok by only check that the byte "0" is set ( the device will be up) , in this case the metric will send 1  floating point number if the selected byte is set or 0 if not.
+
+
+
+
 ## About MULTISTRINGPARSER Metrics
 
 From 0.7.6 version , there is  a new metric type and the first capable to generate more than one field/tag with only one metric definition.
