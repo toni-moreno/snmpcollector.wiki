@@ -100,8 +100,9 @@ Variable| Description
 ----------------|----------------
 FieldNames| Any of the fieldNames placed on the same measurement
 NF| especial variable that could be used to get the "number of fields" in the measurement (as in AWK)
-NR| especial variable that could be used to get the "number of rows" in the measurement , on scalar/value measurements, NR will be always 1 . On tabular/Indexed measurements NR will be the current number of rows (after filters applied) 
-Catalog Vars| Any of the defined variables in the catalog
+NR| especial variable that could be used to get the "number of rows" in the measurement (after all filters has been applied), on scalar/value measurements, NR will be always 1 . On tabular/Indexed measurements NR will be the current number of rows (after filters applied) 
+NFR(>0.7.6)| especial variable  that could be used to get the"non filtered rows", that counts the "number of rows" as the below NR but before all filters has been applied.
+Catalog Vars( > 0.7.5)| Any of the defined variables in the catalog
 
 ### About Check 
 
