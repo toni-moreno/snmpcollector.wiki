@@ -24,8 +24,8 @@ Type of settings|Config Parameter| Description
 ----------------|----------------|----------------
 Core settings|ID| Text String that uniquely identify the metric recommended use the MIB Name, should be unique in the database
 ||FieldName | Set the "field" name inside a Influx measurement, could be the same of id or not, should be unique inside the measurement where the metric will be sent.
-Metric settings|DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) 
-||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)Integer32</li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(SNMP SMI Type) BIT STRING (needs a named-number enumeration in extradata) </li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li><li>BIT STRING CHECK (needs the number bit to check in extradata , returns 1 or 0)</li><li>(Cooked type) MULTI-STRINGPARSER  (generates multiple fields or tags from an snmp returned string and an Regular expression with multiple capturing groups)</li></ul>
+Metric settings|DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32 </li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(SNMP SMI Type) BIT STRING (needs a named-number enumeration in extradata) </li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li><li>(Cooked type) BIT STRING CHECK [needs the number bit to check in extradata , returns 1 or 0]</li><li>(Cooked type) ENUM - [needs named-number enumeration on extradata]</li><li>(Cooked type) MULTI-STRINGPARSER  [generates multiple fields or tags from an snmp returned string and an Regular expression with multiple capturing groups]</li></ul>
+||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)
 ||BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 ||ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
 ||GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
@@ -80,8 +80,21 @@ bit number|label
 
 You can check if the device is ok by only check that the byte "0" is set ( the device will be up) , in this case the metric will send 1  floating point number if the selected byte is set or 0 if not.
 
+## About ENUM Metric Type
 
+From 0.7.7 version , there is the way to map enum 
+ values and send it to InfluxDB as STRING (as Tag or Field). The enum-named values can be defined on the ExtraData field with the following syntax:
+`<CUSTOM_DESCRIPTION>(<ENUM>)`
 
+If a returned value by the OID query is not mapped on the extradata, the value will be sent directly as a STRING.
+
+By example, the following OID query `ifType OID - 1.3.6.1.2.1.2.2.1.3` would return the type of interfaces. The ENUM metric Type would allow the user to map those results and add custom text to clarify its meaning.
+
+Snmp query Out | ExtraData | value  sent
+---------------| --------- | ------------
+6 | EthernetLike interfaces (6) | "EthernetLike interfaces (6)"
+24 | (non mapped) | "24"
+135 | SubInterfaces L2VLAN (135) | "SubInterfaces L2VLAN (135)"
 
 ## About MULTISTRINGPARSER Metrics
 
