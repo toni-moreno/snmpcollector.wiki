@@ -88,7 +88,16 @@ From 0.7.7 version , there is the way to map enum
 
 If a returned value by the OID query is not mapped on the extradata, the value will be sent directly as a STRING.
 
-By example, the following OID query `ifType OID - 1.3.6.1.2.1.2.2.1.3` would return the type of interfaces. The ENUM metric Type would allow the user to map those results and add custom text to clarify its meaning.
+By example, the following OID query `ifType OID - 1.3.6.1.2.1.2.2.1.3` would return the type of interfaces. The ENUM metric Type would allow the user to map those results and add custom text to clarify its meaning:
+
+With the following Metric:
+```
+SNMP possible results: 6,24,135
+
+Base OID : 1.3.6.1.2.1.2.2.1.3
+ExtraData: EthernetLike interfaces (6), SubInterfaces L2VLAN (135)
+```
+Would generate the following output to InfluxDB:
 
 Snmp query Out | ExtraData | value  sent
 ---------------| --------- | ------------
