@@ -16,6 +16,7 @@
 ## [Data management](https://github.com/toni-moreno/snmpcollector/wiki#data-management-component)
 - [Import](https://github.com/toni-moreno/snmpcollector/wiki/Import)
 - [Export](https://github.com/toni-moreno/snmpcollector/wiki/Export)
+- [Automating configurations](https://github.com/toni-moreno/snmpcollector/wiki/SnmpCollector-Automations)
 ## [TroubleShooting](https://github.com/toni-moreno/snmpcollector/wiki/Troubleshooting)
 
 ## [Examples](https://github.com/toni-moreno/snmpcollector/wiki/Examples)
