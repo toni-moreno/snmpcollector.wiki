@@ -136,7 +136,7 @@ cat << EOF > $DEVICE_FILE
 }
 EOF
 
-curl  -X POST -b cookies.txt -d /tmp/@$DEVICE_FILE http://mysnmpcollector.myorg.org:8090/api/cfg/snmpdevice/ --header "Content-Type: application/json"
+curl  -X POST -b cookies.txt -d @$DEVICE_FILE http://mysnmpcollector.myorg.org:8090/api/cfg/snmpdevice/ --header "Content-Type: application/json"
 
 ````
 
