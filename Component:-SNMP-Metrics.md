@@ -146,6 +146,8 @@ BL| to convert as a boolean
 
 The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here [EXPRESSION TUTORIAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
 
+**Important defining `FieldNames` that contains characters like [0-9], [-], or something else, needs to be escaped using brackets on the formula. Example: [1m_ifHCInOctets] * [ifHighSpeed]**
+
 ### Usable Variables
 
 What variables could I use on  my expressions?, Here the variables 
