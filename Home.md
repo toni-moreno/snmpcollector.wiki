@@ -26,6 +26,8 @@ These are the features for the snmp agent and the webui embedded tool
 * SQLite/MySQL SQL based configuration 
 * influxdb complete customized  measurements,field and tag names
 * Metric OID Condition Counter (to send only counted results of OID conditions)
+* Supports for adding, modifying and deleting devices online ( avoids restart the gathering process on the other devices) (> 0.8) 
+
 
 ### WebUI Features
 
