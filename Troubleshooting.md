@@ -79,6 +79,7 @@ measurement| description
 -----------|-------------
 <prefix>selfmon_gvm | send statistics about the Go Virtual Machine.
 <prefix>selfmon_device_stats | send statistic data form each gathering device
+<prefix>selfmon_outdb_stats |statistics measurement for each output db
 
 #### selfmon_gvm
 
@@ -103,8 +104,8 @@ FieldName | Description
 __snmp_oid_get_all__| All Gathered snmp metrics ( sum of snmpget oid's and all received oid's in snmpwalk queries)
 __snmp_oid_get_processed__| Gathered and processed snmp metrics after filters are applied ( not always sent to the backend it depends on the report flag)
 __snmp_oid_get_errors__| number of  oid with errors for all measurements
-__cicle_gather_start_time__ | Last gathered time in unix timestamp
-__cicle_gather_duration__ | elapsed time taken to get all measurement info in seconds
+__cycle_gather_start_time__ | Last gathered time in unix timestamp
+__cycle_gather_duration__ | elapsed time taken to get all measurement info in seconds
 __filter_start_time__ | Last Applied Filter time  in unix timestamp
 __filter_duration__ | elapsed time taken to compute all applicable filters on the device in seconds
 __backend_sent_start_time__ | Last sent time to the internal output buffer
@@ -113,6 +114,22 @@ __metric_sent__| number of metrics sent (taken as fields) for all measurements
 __metric_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
 __measurement_sent__| (number of  measurements build to send as a single request sent to the backend)
 __measurement_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
+
+#### selfmon_outdb_stats
+
+field | description
+------|------------
+__write_sent__ | number of HTTP writes sent to the DB (each write sends a batchPoint) on the last period
+__write_error__ | number of HTTP write errors on the period
+__points_sent__ | number of Points sent on each Write (on each BatchPoint) on the last period
+__points_sent_max__ | max number of points sent on all writes on the last period
+__points_sent_avg__ | (only if write_sent > 0) averaged points sent for all writes on the last period
+__write_time__ | sum of all HTTP response times on  all writes on the last period
+__write_time_max__ | max HTTP response time in all writes on the last period
+__write_time_avg__ | (only if write_sent > 0) average response time for all writes on the last period
+__fields_sent__ | number of fields sent to the DB on the last period
+__fields_sent_max__ | max number of fields sent to the DB on the last period
+__buffer_percent_used__| percent of the usage of the total buffer used for each.
 
 
 Use this [GRAFANA SNMPCOLLECTOR DEVICE STATISTICS DASHBOARD](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_DEVICESTATISTICS.json) to see your device stats and  this [GRAFANA SNMPCOLLECTOR GVM STATISTICS DASHBOARD ](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_GVM.json) to see internal Golang Virtual Machine evolution
