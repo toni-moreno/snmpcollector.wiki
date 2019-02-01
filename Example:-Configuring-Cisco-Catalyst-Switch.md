@@ -15,8 +15,8 @@ If you don't know the model, you can pre-add the device on SNMP Device Component
 ### 0.2 Select metrics to collect data
 
 The first step is selecting what metrics we want to collect. For this we can check for Cisco docs and defined MIBs like:
-- [Cisco Doc] (http://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-1/user/guide/pi_ug/mon-pol-thresh.html)
-- [Cisco Example] (http://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/15215-collect-cpu-util-snmp.pdf)
+- [Cisco Doc](http://www.cisco.com/c/en/us/td/docs/net_mgmt/prime/infrastructure/3-1/user/guide/pi_ug/mon-pol-thresh.html)
+- [Cisco Example](http://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/15215-collect-cpu-util-snmp.pdf)
 
 In this example, we are going to collect the following metrics to provide basic interface and performance status of our switch.
 
