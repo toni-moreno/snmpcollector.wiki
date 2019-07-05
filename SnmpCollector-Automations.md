@@ -1,9 +1,10 @@
 SnmpCollector lets you do via API everything you can do with the WebUI, in this way you can automate any of your configuration, actions.
 
-You can doit yourself or use any of these other tools.
+You can do it yourself or use any of these other tools.
 
 * https://github.com/ixaustralia/ixaustralia-snmpcollector: thanks to [Tim Raphael](https://github.com/tardoe)
 * https://github.com/topranks/mib2SnmpCol : thanks to [Cathal Mooney](https://github.com/topranks)
+* https://pypi.org/project/pysnmpcollector/ : a python client lib for SnmpCollector  , thanks to Steffen Schumacher
 
 
 
