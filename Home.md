@@ -57,6 +57,7 @@ You can see a list of features and changes in the [ChangeLog](https://github.com
 
 Check an feel free to change any of the predefined parameters in the  main configuration placed  in   /etc/snmpcollector/config.toml
 
+> Note: Environment variables mapping are only available in 0.8.1+
 
 ````toml
 ############################
