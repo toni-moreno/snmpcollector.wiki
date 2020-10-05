@@ -21,7 +21,9 @@ The Create/Modify form will show up:
 
 ### Configuration Parameters
 
-These are the following parameters, that let you create an HTTP based InfluxDB Connection
+These are the following parameters that allow you to create an OID Condition to be applied as Measurement Filter on Measurement definitions
+
+> Note: on 0.8.1+, the `match` condition works with all SNMP types. Prior to 0.8.1 only works on `OctetString` SNMP type results
 
 Type of settings|Config Parameter| Description
 ----------------|----------------|----------------
