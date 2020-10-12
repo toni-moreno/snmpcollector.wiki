@@ -18,6 +18,8 @@ The Create/Modify form will show up:
 
 ![Create/Modify SNMP Metrics](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_edit.jpg)
 
+
+
 ### Configuration Parameters
 
 Type of settings|Config Parameter| Description
@@ -28,7 +30,8 @@ Metric settings|DataSrcType|Origin data type could be one of these:<br/><ul><li>
 ||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)
 ||BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
 ||ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
-||GetRate| Only useful on  counter types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
+||GetRate| Only useful on  COUNTER64/32/XX types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
+||Conversion|before 0.8.0 version all data was sent as FLOAT64 numbers, from new 0.8.0 version could select output format depending on the DataSrcType, usually FLOAT ( float64 ) , INTEGER (int64) , BOOLEAN or STRING. Not all conversions all available on all input datasources. Unsigned Integer conversion not supported yet.
 Metric autoscale|Scale| if set (as a floating point value) computed data will be scaled before sent.
 ||Shift| if set (as a floating point value) computed data will be shifted before sent.
 Extra settings|Description | any useful discretion to understand data gathered for this metric ( recommended place here units of the measurement).
