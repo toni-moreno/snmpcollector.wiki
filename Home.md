@@ -53,11 +53,18 @@ Debian | RedHat |Docker
 -------|--------|------
 [deb](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector_latest_amd64.deb.sha1)|[rpm](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm) - [signature](http://snmpcollector-rel.s3.amazonaws.com/builds/snmpcollector-latest-1.x86_64.rpm.sha1)| `docker run -d --name=snmpcol_instance00 -p 80:8090 -v /mylocal/conf:/opt/snmpcollector/conf -v /mylocal/log:/opt/snmpcollector/log  tonimoreno/snmpcollector`
 
+Also downloadable rpm/deb/binary packages on the [releases](https://github.com/toni-moreno/snmpcollector/releases) site 
+
+
 You can see a list of features and changes in the [ChangeLog](https://github.com/toni-moreno/snmpcollector/blob/master/CHANGELOG.md)
 
 Check an feel free to change any of the predefined parameters in the  main configuration placed  in   /etc/snmpcollector/config.toml
 
-> Note: Environment variables mapping are only available in 0.8.1+
+> Note: Environment variables SNMPCOL_XXXX for configuration parameters mapping are only available in 0.8.1+
+
+
+> Note: upgrading docker from version < 0.8.1 to 0.8.1+ needs for UID/GID=472 ownership change for all persistent files/volumes otherwise you will see this message error "attempt to write a readonly database". refer to this issue #447
+
 
 ````toml
 ############################
