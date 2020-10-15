@@ -54,6 +54,14 @@ Scale| Input| Any number
 Shift| Input| Any number
 IsTag| Selector | True / False 
 
+## About OCTETSTRING/Hex-String
+
+From 0.8.0 version, you could use OCTETSTRING as datasource Types for Integers codified as Hex-String, in this case you should enable conversion to INTEGER.
+
+ > If updated from release < 0.8.0 to >0.8.0 version you should do a manual upgrade of your database `update snmp_metric_cfg set Conversion=3 where datasrctype='OCTETSTRING'; if not done any OCTETSTRING will be collected.
+
+
+
 ## About BIT STRING and BIT STRING CHECK Metric Type
 
 From 0.7.2 version , there is the way to get data from BIT STRING OID's.  BITS is a pseudo data type that specifies a collection of labelled bits as explained here !(https://www.webnms.com/snmp/help/snmpapi/snmpv3/using_mibs_in_applns/bits_datatype.html)
