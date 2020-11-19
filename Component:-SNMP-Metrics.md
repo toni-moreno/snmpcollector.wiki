@@ -29,7 +29,7 @@ Core settings|ID| Text String that uniquely identify the metric recommended use 
 Metric settings|DataSrcType|Origin data type could be one of these:<br/><ul><li>(SNMP SMI Type) INTEGER</li><li>(SNMP SMI Type) Integer32 </li><li>(SNMP SMI Type) Gauge32</li><li>(SNMP SMI Type) UInteger32</li><li>(SNMP SMI Type) Unsigned32</li><li>(SNMP SMI Type) Counter32 </li><li>(SNMP SMI Type) Counter64 </li><li>(SNMP SMI Type) TimeTicks</li><li>(SNMP SMI Type) OCTETSTRING</li><li>(SNMP SMI Type) IpAddress</li><li>(Cooked type) TIMETICKS [Compute TimeTicks to seconds]</li><li>(SNMP SMI Type) BIT STRING (needs a named-number enumeration in extradata) </li><li>(Cooked type) COUNTER32 [Compute increments for 32 bit counters]</li><li>(Cooked type) COUNTER64 [Compute increments for 64 bit counters]</li><li>(Cooked type) COUNTERXX [Compute increments only if it really increments -- as NON_NEGATIVE_DERIVATIVE does--]</li><li>(Cooked type) HWADDR [ Translate Hardware Address (MAC) from STRING]</li><li>(Cooked type) STRINGPARSER [ Compute values from Regex ]</li><li>(Cooked type) STRINGEVAL [evaluate data from other metrics]</li><li>(Cooked type) CONDITIONEVAL [evaluate OID table with boolean conditions and get number of true values]</li><li>(Cooked type) BIT STRING CHECK [needs the number bit to check in extradata , returns 1 or 0]</li><li>(Cooked type) ENUM - [needs named-number enumeration on extradata]</li><li>(Cooked type) MULTI-STRINGPARSER  [generates multiple fields or tags from an snmp returned string and an Regular expression with multiple capturing groups]</li></ul>
 ||IsTag|If true data will be sent as a Influxdb "TAG". (default is false)
 ||BaseOID|Snmp OID for this metric ( could be the base OID when it belongs to a snmp indexed table), could not be set only if datasrctype is of type "String Eval".
-||ExtraData| data needed to special data types as String Eval(evaluated expression needed) or String Parser(regex needed)
+||ExtraData| data needed to special data types as String Eval(evaluated expression needed), String Parser(regex needed) or OctetString to add a trim function (0.8.2+)
 ||GetRate| Only useful on  COUNTER64/32/XX types , if true value sent will be the computed difference and after divided by the number of elapsed seconds between snmp calls
 ||Conversion|before 0.8.0 version all data was sent as FLOAT64 numbers, from new 0.8.0 version could select output format depending on the DataSrcType, usually FLOAT ( float64 ) , INTEGER (int64) , BOOLEAN or STRING. Not all conversions all available on all input datasources. Unsigned Integer conversion not supported yet.
 Metric autoscale|Scale| if set (as a floating point value) computed data will be scaled before sent.
@@ -60,6 +60,27 @@ From 0.8.0 version, you could use OCTETSTRING as datasource Types for Integers c
 
  > If updated from release < 0.8.0 to  release >= 0.8.0 version you should do a manual upgrade of your database `update snmp_metric_cfg set Conversion=3 where datasrctype='OCTETSTRING'; if not done any OCTETSTRING data won't be collected.
 
+From 0.8.2 version, it is possible to apply trim functions on octet-string metric based on `ExtraData`
+
+Available options:
+
+- trimright('xyz'): removes trailing characters defined by 'xyz'
+- trimleft('xyz'): removes leading characters defined by 'xyz'
+- trim('xyz'): removes trailing and leading characters defined by 'xyz'
+- trimspace : remove all leading and trailing tabs, whitespaces, newlines and return carriage this is (\t \n\r)
+
+Example:
+
+```
+OID > .1.2.3.4.5
+
+.1.2.3.4.5.1 = "   Test string with blank spaces   "
+
+ExtraData: trimspace
+
+Output:
+.1.2.3.4.5.1 = "Test string with blank spaces"
+```
 
 
 ## About BIT STRING and BIT STRING CHECK Metric Type
@@ -225,4 +246,3 @@ We need to capture the RPM speed, so we define the capture group as: `.*: *([0-9
 ID|FieldName|BaseOID|DataSrcType|ExtraData|GetRate|Scale|Shift|IsTag
 --|---------|-------|-----------|---------|-------|-----|-----|-----
 Infoblox_FanState1|fanState1| |STRINGPARSER| `.*: *([0-9]*)* *RPM` | |0|0|false
-1. > 
