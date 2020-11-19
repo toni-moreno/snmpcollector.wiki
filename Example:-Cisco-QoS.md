@@ -24,6 +24,7 @@
 # Example: Retrieve metrics from Cisco QoS - CISCO-CLASS-BASED-QOS-MIB
 
 This example will show up how to retrieve QoS metrics from a Cisco Device, based on one of the most complex MIB - `CISCO-CLASS-BASED-QOS-MIB`
+**Only valid on 0.9**
 
 ---
 
