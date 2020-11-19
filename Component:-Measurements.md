@@ -16,14 +16,6 @@
 [multi_index_options]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/multi_index_options.jpg "Multi Index Options"
 [multi_index_example]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/multi_index_example.jpg "Multi Index Example"
 
-[schema_indexed]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed.jpg "Schema Indexed"
-[schema_indexed_it]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_it.jpg "Schema Indexed IT"
-[schema_indexed_mit]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_mit.jpg "Schema Indexed Multiple IT"
-[schema_indexed_multiple]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg "Schema Indexed Multiple"
-
-[schema_example_multiple_indexes_ifmib]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg "Schema of example Indexed Multiple IfMIB"
-
-
 # Measurements
 
 [Measurements](https://docs.influxdata.com/influxdb/v1.1/concepts/glossary/#measurement) are the basic Influxdb structure let us group series of the  same type/origin.
@@ -100,7 +92,8 @@ Report Fields | All metrics can be configured to be sent or not to the backend:<
 Example of valid tables:
 
 <a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed.jpg" target="_blank">
-![schema_indexed]
+
+![schema_indexed](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed.jpg "Schema Indexed")
 </a>
 
 
@@ -148,7 +141,9 @@ Fields | A list of MetricID which will be part of this measurement and what to d
 Report Fields | All metrics can be configured to be sent or not to the backend:<br><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result cooked or captured is `0`</li><ul>
 
 <a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_it.jpg" target="_blank">
-![schema_indexed_it]
+
+![schema_indexed_it](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_it.jpg)
+
 </a>
 
 Example of valid tables:
@@ -228,7 +223,9 @@ The following buttons allow to reorder and delete defined TagOIDs:
 **Example of valid tables**:
 
 <a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_mit.jpg" target="_blank">
-![schema_indexed_mit]
+
+![schema_indexed_mit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_mit.jpg)
+
 </a>
 
 ```bash
@@ -353,7 +350,9 @@ The following buttons allow to reorder and delete defined Multi Indexes:
 Multi Indexes allows the user to define several internal measurements to retrieve different tags and identifies and build a custom index to use it on metrics
 
 <a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg" target="_blank">
-![schema_indexed_multiple]
+
+![schema_indexed_multiple](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg)
+
 </a>
 
 **Dependency**
@@ -728,7 +727,9 @@ When building the result, all the measurements will be ordered based on dependen
 The building index schema follows as:
 
 <a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg" target="_blank">
-![schema_example_multiple_indexes_ifmib]
+
+![schema_example_multiple_indexes_ifmib](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg)
+
 </a>
 
 When a dependency exist, it tries to heridate the tags that matches the current OID. If it doesn't match, it applies the strategy, in this case `SKIP`
