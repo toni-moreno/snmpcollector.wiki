@@ -25,7 +25,7 @@
 
 
 # Measurements
-<img width="4000px" src="https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg">
+
 [Measurements](https://docs.influxdata.com/influxdb/v1.1/concepts/glossary/#measurement) are the basic Influxdb structure let us group series of the  same type/origin.
 
 When data are gathered from  SNMP devices we can group them together as we wish when snmp data are scalar objects but is mandatory  group snmp tabular objects in the same measurement.
