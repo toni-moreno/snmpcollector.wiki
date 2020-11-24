@@ -540,7 +540,7 @@ TagOID 0:
 Field | Value | Description
 --- | --- | ---
 Index TagOID | .1.3.6.1.4.1.9.9.166.1.5.1.1.2 | Index TagOID to retrieve the `Object Index` from `PolicyMap`
-IndexFormat | `${IDX1|DOT[0:0]|STRING}.$VAL1`
+IndexFormat | `${IDX1\|DOT[0:0]\|STRING}.$VAL1`
 
 This IndexFormat will modify the check condition and will create the desired index in order keep iterating over indirect tables. Following with the example:
 
@@ -942,7 +942,7 @@ We will define 2 TagOID:
 Field | Value | Description
 --- | --- | ---
 Index TagOID | .1.3.6.1.4.1.9.9.166.1.5.1.1.2 | Index TagOID to retrieve the `Object Index` from `ClassMap`
-IndexFormat | `${IDX1|DOT[0:0]|STRING}.$VAL1`
+IndexFormat | `${IDX1\|DOT[0:0]\|STRING}.$VAL1`
 
 This IndexFormat will modify the check condition and will create the desired index in order keep iterating over indirect tables. Following with the example:
 
@@ -1089,7 +1089,7 @@ We will define 2 TagOID:
 Field | Value | Description
 --- | --- | ---
 Index TagOID | .1.3.6.1.4.1.9.9.166.1.5.1.1.4 | Index TagOID to retrieve the `Parent Object` from `ClassMap`
-IndexFormat | `${IDX1|DOT[0:0]|STRING}.$VAL1`
+IndexFormat | `${IDX1\|DOT[0:0]\|STRING}.$VAL1`
 
 This IndexFormat will modify the check condition and will create the desired index in order keep iterating over indirect tables. Following with the example:
 
@@ -1101,7 +1101,7 @@ The generated index is just the `Service Policy Index`.`Object Index` from `Clas
 Field | Value | Description
 --- | --- | ---
 Index TagOID | .1.3.6.1.4.1.9.9.166.1.5.1.1.2 | Index TagOID to retrieve the `Object Index` from `PolicyMap`
-IndexFormat | `${IDX1|DOT[0:0]|STRING}.$VAL1`
+IndexFormat | `${IDX1\|DOT[0:0]\|STRING}.$VAL1`
 
 This IndexFormat will modify the check condition and will create the desired index in order keep iterating over indirect tables. Following with the example:
 
