@@ -501,7 +501,7 @@ regex section|meaning
 
 * __STRING__ : return the selected value as an string
 * __DEC2ASCII__: decode a dotted separated string with numbers as ascii bytes of a string ("100.101.102.97.117.108.116" will be "default")
-* __MAC__: decode a string  as MAC address.( .1.3.6.1.2.1.10.127.1.3.3.1.2.89 = STRING: 60:2a:d0:40:42:1a ) will be decoded as MAC with this format `:${VAL1|DOT[0:]|MAC}`
+* __MAC__: decode a string  as MAC address.( .1.3.6.1.2.1.10.127.1.3.3.1.2.89 = STRING: 60:2a:d0:40:42:1a ) will be decoded as MAC with this format `:${VAL1|DOT[0:]|MAC}` (>version 0.10)
 
 #### Example
 
