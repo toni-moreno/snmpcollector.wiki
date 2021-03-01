@@ -162,7 +162,7 @@ configuration| what means
 -------------|------------
 TYPE| F = Field , T = Tag ( this parameter invalidates the use of isTag flag in the metric definition)
 NAME|Field/Tag Name will be sent to the InfluxDB
-CONVERSION| how should evaluate the returned string? possible values (STR|INT|FP|BL)
+CONVERSION| how should evaluate the returned string? possible values (STR,INT,FP,BL)
 
 Fields/Tag definitions will be evaluated as:
 
@@ -176,7 +176,7 @@ BL| to convert as a boolean
 
 ## About STRINGEVAL Metrics
 
-The StringEval Metric type let us compute any value from an "expression evalutation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here [EXPRESSION TUTORIAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
+The StringEval Metric type let us compute any value from an "expression evaluation" , the expression could be mathematical or logical. Available documentation  on what kind of evaluations could snmpcollector do could be read here [EXPRESSION TUTORIAL](https://github.com/Knetic/govaluate/blob/master/MANUAL.md)
 
 **Important defining `FieldNames` that contains characters like [0-9], [-], or something else, needs to be escaped using brackets on the formula. Example: [1m_ifHCInOctets] * [ifHighSpeed]**
 
