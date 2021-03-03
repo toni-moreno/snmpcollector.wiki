@@ -249,7 +249,15 @@ GRANT ALL PRIVILEGES ON `snmpcollector`.* to 'snmpcoluser'@'localhost' with gran
 flush privileges;
 ````
 
+### PostgreSQL Initial Setup 
 
+After postgresql install you will have to create  the database and configure user credentials over it you could use the following sql.
+```
+sudo -u postgres psql
+postgres=# create database snmpcollector;
+postgres=# create user snmpcoluser with encrypted password 'snmpcolpass';
+postgres=# grant all privileges on database snmpcollector to snmpcoluser;
+```
 
 If you have any problems please open issue to the snmpcollector team
 
