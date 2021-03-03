@@ -12,21 +12,24 @@ These are the features for the snmp agent and the webui embedded tool
 
 * SNMP versions 1, 2/2c, 3
 * Support for gather any SNMP (SMI) data type.
-* Support for cooked counters , can compute increments and/or rate conversion
+* Online SNMP maxrepetions changes.
+* Support for cooked counters (online derivative computed on the fly), and/or rate conversion
 * Support for cooked STRINGS to get any sub-string as integer
-* Support for cooked Process data from previously gathered data (these are the supported [expressions](https://github.com/Knetic/govaluate#what-operators-and-types-does-this-support) )
-* Gather of SNMP Scalar an Tabular values.
+* Support for Strings PARSER to get multiple tags and fields from one result.
+* Support for query data not only from result also from OID (IP's/MAC's/STRINGS) on snmp tables.
+* Support for cooked Process data (Online Math expressions computed on the fly) from previously gathered data (these are the supported [expressions](https://github.com/Knetic/govaluate#what-operators-and-types-does-this-support) )
+* Gather of SNMP Scalar an Table values.
+* Support for multi-table merging (capable to query Cisco QoS)
 * Support for filtering table rows, based on snmp data conditions (OIDConditions)
-* Support for table row filtering,based on fixed rules (fileConditions) --compatibility with influxsnmp tool--
-* Support for custom filters from any table (online selectable via webUI)
 * Support for multiple conditions (combined in evaluated expressions)
+* Support for table row filtering,based on fixed rules (fileConditions) 
+* Support for custom filters from any table (online selectable via webUI)
 * Support for Override column aliases with custom labels
 * Send self monitoring stats to any influxdb 
-* Support for Influxdb > 1.0
-* SQLite/MySQL SQL based configuration 
-* influxdb complete customized  measurements,field and tag names
+* Support for Influxdb 1.X
+* Support for SQLite/MySQL/PostgreSQL as config backends.
 * Metric OID Condition Counter (to send only counted results of OID conditions)
-* Supports for adding, modifying and deleting devices online ( avoids restart the gathering process on the other devices) (> 0.8) 
+* Self Detection for connection problems and reconnect.
 
 
 ### WebUI Features
@@ -36,14 +39,11 @@ These are the features for the snmp agent and the webui embedded tool
 * Automatic snmp connectivity check
 * Online Runtime data viewer for all gathered metrics.
 * Online Configuration reload
-* Online device activation/deactivation , and log 
+* Online device activation/deactivation , and log level changing
 * REST API support
-* Configuration for Import and Export 
-
-### What to expect on version 1.0
-
-* Automatic OID lookup and form completion from MIB database
-* token based authentication to enable Remote Authentication via REST API
+* Support for Import and Export configurations.
+* Online internal statistics (GVM, device stats, output metrics and outgoing buffer stats)
+* Supports for adding, modifying and deleting new devices online based on existing configurations ( avoids restart the gathering process on the other devices) (> 0.8) 
 
 # Installation and Setup
 
@@ -109,11 +109,11 @@ Check an feel free to change any of the predefined parameters in the  main confi
 
 [database]
 # type sets the sql backend
-# valid values sqlite3,mysql
+# valid values sqlite3,mysql,postgres
 # could be set also with SNMPCOL_DATABASE_DRIVER_TYPE default sqlite3
  type = "sqlite3"
 
-# these parameters are only for mysql (use mysql_setup.sql before)
+# host the host:port where doing DB connection (apply only to mysql/postgresql)
 # could be set also with SNMPCOL_DATABASE_SERVER_HOST env var default localhost
 # host = 127.0.0.1:3306
 
@@ -129,6 +129,23 @@ Check an feel free to change any of the predefined parameters in the  main confi
 # could also be set with SNMPCOL_DATABASE_NAME  env var
  name = "snmpcollector"
 
+# ssl_mode set ssl in database connection
+# For "postgres", use either "disable", "require" or "verify-full"
+# For "mysql", use either "true", "false", or "skip-verify".
+# could also be set with SNMPCOL_DATABASE_SSL_MODE env var
+# ssl_mode = disable
+
+# client_cert_path path for client cert 
+# could also be set with  SNMPCOL_DATABASE_CLIENT_CERT_PATH env var
+# client_cert_path = /my/path/cert.pem
+
+# client_key_path path for client cert key
+# could also be set with  SNMPCOL_DATABASE_CLIENT_KEY_PATH env var
+# client_key_path = /my/path/cert.key
+
+# ca_cert_path path path for client cert key
+# could also be set with  SNMPCOL_DATABASE_CA_CERT_PATH env var
+# ca_cert_path= /my/path/ca.pem
 
 # Log mode  could be "none/file/console" 
 # if console have been selected all the SQL queries  will be writen into stdout 
@@ -192,6 +209,18 @@ log_mode = "none"
  # could also be set with SNMPCOL_HTTP_LISTEN  env var
  listen   = ":8090"
  # NOTE: port = 8090 still usable option but DEPRECATED!!
+ 
+ # Protocol could be set as https or https 
+ # could also be set with SNMPCOL_HTTP_PROTOCOL  env var
+ protocol = "http"
+
+ # Cert key  Path to the certificate file (if protocol is set to https)
+ # could also be set with SNMPCOL_HTTP_CERT_FILE  env var
+ cert_file = "/path/to/certificate.pem"
+ 
+ # Cert key  Path to the certificate key file (if protocol is set to https)
+ # could also be set with SNMPCOL_HTTP_CERT_KEY  env var
+ cert_key = "/path/to/certificate.key"
 
  # Admin user to log in the UI
  # could also be set with SNMPCOL_HTTP_ADMIN_USER  env var
