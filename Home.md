@@ -11,6 +11,9 @@ These are the features for the snmp agent and the webui embedded tool
 ### SNMP Agent Features
 
 * SNMP versions 1, 2/2c, 3
+* SNMPv3 Supported Protocols
+     * Authentication protocols: MD5,SHA  and from (release >0.10) SHA224SHA256,SHA384,SHA512 
+     * Privacy Protocols: DES,AES and from (release >0.10) AES192,AES192C,AES256,AES256C
 * Support for gather any SNMP (SMI) data type.
 * Online SNMP maxrepetions changes.
 * Support for cooked counters (online derivative computed on the fly), and/or rate conversion
