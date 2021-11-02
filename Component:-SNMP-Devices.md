@@ -45,7 +45,7 @@ Polling settings|Snmpversion| could be any of these [1,2c,3]
 ||v3privprot|(snmpv3 only) Privacy Protocol values should be any of [ "DES", "AES"]
 ||v3ContextEngineID|SNMPV3 ContextEngineID in ScopedPDU (equivalent to the net-snmp -E paramenter)
 ||v3ContextName|SNMPV3 ContextName in ScopedPDU ( equivalent to the net-snmp -n parameter)
-||Freq| Frequency of polling in seconds ( default 30 sec if not set)
+||Freq| Frequency of polling in seconds ( default 60 sec if not set)
 ||UpdateFltFreq| Number pof complete polls that agent will wait before perform snmp table index/filter updates , the final update time will be  Freq*FilterUpdate ( in seconds) Default 60 ( 1h elapsed time)
 ||ConcurrentGather|Open a new SNMP Connection for each measurement and send concurrent queries over the device.
 Data settings|InfluxDB Server|let you select over which database you will send data.

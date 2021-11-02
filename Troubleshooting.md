@@ -64,7 +64,7 @@ You can activate on the main config file config.toml on the [selfmon] section.
  freq = 60
  #prefix for measurement naming
  prefix = ""
- #inherit device tags (only apply to the selfmon_device_stats measurmentes)
+ #inherit device tags (only apply to the selfmon_device_stats measurements)
  inheritdevicetags = true
  #adds extra tags to the measurement config should be set as a csv - tag=value1,tag2=value2,...,tagN=valN
  extratags = [ "instance=snmpcollector01" ]
@@ -97,7 +97,39 @@ __gc.pause_per_second__ |memStats.PauseTotalNs | ms/second|  accumulated paused 
 __gc.gc_per_interval__ | memStats.NumGC | #gc/second |number of gc's since last gathered statistic
 __gc.gc_per_second__ |memStats.NumGC |#gc/second|number of gc's per second ( normalized)
 
- #### selfmon_device_stats
+ #### selfmon_device_stats [> 0.12.0]
+
+From 0.12.0 statistics are taken from each measurement,  could apply only on the measurement (M) or also could apply on device with some special kind of consolidation for the device period ( M/D )
+
+FieldName | type | Apply on (M/D) | Description in Measurement Context | description y device context 
+----------|------|----------------|------------------------------------|---------------------------------
+__active_value__ | integer | M/D | 0 not active / 1 active, ,where activation depends on the device config | active for configuration
+__connected_value__ | integer | M/D | 0 not connected / 1 connected | 0 not connected if all measurements in the last gather period appears as not connected
+__snmp_oid_get_all__| integer | M/D | All Gathered snmp metrics ( sum of snmpget oid's and all received oid's in snmpwalk queries) in this measurement | som of gathered snmp metrics for all measurements in the device period
+__snmp_oid_get_processed__| integer | M/D | Gathered and processed snmp metrics after filters are applied ( not always sent to the backend it depends on the report flag) in this measurement | sum of processed metrics for all measurements in the device period 
+__snmp_oid_get_errors__| integer | M/D | number of  oid with errors for this measurements |  sum of oid with errors for all measurements in the device period
+__cycle_gather_start_time__ | integer | M/D | Last gathered time in unix timestamp | minimum timestamp for all gathered measurements in the device period
+__cycle_gather_duration__ | float | M/D | elapsed time taken to get this measurement data ( in seconds)  | maximum elapsed time for all measurements finished in the device period
+__filter_start_time__ |integer| M/D | Last Applied Filter time  in unix timestamp |  minimum timestamp for all filtered measurements done in the device period
+__filter_duration__ | float | M/D |elapsed time taken to compute all applicable filters on the measurement in seconds | Sum of elapsed time for all filters applied on all measurements in the device period
+__backend_sent_start_time__ | integer | M/D | Last sent time to the internal output buffer ( as UNIX TIMESTAMP) | minimum timestamp for all sent done in the device period
+__backend_sent_duration__ | float | M/D | elapsed time taken to send data to the internal output buffer backend ( in seconds ) |  Sum of elapsed time for all process sent duration applied on all measurements in the device period
+__metric_sent__| integer | M/D | number of metrics sent (taken as fields) for the measurement | Sum of metrics for each measurement in device period
+__metric_sent_errors__| integer | M/D | number of metrics  (taken as fields) with errors for all measurements | Sum of metrics with errors for each measurement in device period
+__measurement_sent__| integer  |  M/D | number of  series build to send as a single request sent to the backend | Sum of series for all measurements in the device period
+__measurement_sent_errors__| integer | M/D | number of series  with errors for this measurements | Sum of series with error in the device period
+
+TagName | Description
+--------|--------------
+active |  true ( 1 for active_value field) or false( 0 on active_value field) as tag for fast filtering purposes
+connected |  "true" ( 1 for connected_value field) or "false" ( 0 on connected_value field) as tag for fast filtering purposes 
+device | device name where this statistic will apply
+meas_name | the name of the measurement where this statistic will apply (only for measurement)
+type | could be of type  measurement (applied on the measurement context) o device (applied on the device context as a consolidation for the measurement stats)
+
+*NOTE* each statistic could have more tags from config file `extratags` and from any device if ` inheritdevicetags = true`
+
+#### selfmon_device_stats [<  0.12.0]
 
 FieldName | Description
 ----------|------------
@@ -112,8 +144,9 @@ __backend_sent_start_time__ | Last sent time to the internal output buffer
 __backend_sent_Duration__ | elapsed time taken to send data to the internal output buffer backend
 __metric_sent__| number of metrics sent (taken as fields) for all measurements
 __metric_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
-__measurement_sent__| (number of  measurements build to send as a single request sent to the backend)
-__measurement_sent_errors__| number of metrics  (taken as fields) with errors for all measurements
+__measurement_sent__| (number of  series build to send as a single request sent to the backend)
+__measurement_sent_errors__| number of series build to send as a single request  with errors for all measurements
+
 
 #### selfmon_outdb_stats
 

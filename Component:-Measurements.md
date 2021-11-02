@@ -1,10 +1,10 @@
 <!-- Images references -->
 <!-- https://github.com/toni-moreno/snmpcollector/blob/ -->
 
-[SNMP Measurements List]: images/webUI/Measurements/config_measurements_list.JPG "SNMP Measurements"
+[SNMP Measurements List]: images/webUI/Measurements/config_measurements_list.jpg "SNMP Measurements"
 [New Button]: images/webUI/Tables/new_button.JPG "New Button"
 [Edit Button]: images/webUI/Tables/edit_button.JPG "Edit Button"
-[Create/Modify Measurements]: images/webUI/Measurements/config_measurements_edit.JPG "Create/Modify Measurements"
+[Create/Modify Measurements]: images/webUI/Measurements/config_measurements_edit.jpg "Create/Modify Measurements"
 [ifMIB_MultiIndex]: images/webUI/Measurements/example_ifMIB_Multiindex.jpg "Example IFMIB MultiIndex"
 
 [add_button]: images/webUI/Measurements/add_button.jpg "Add button"
@@ -63,7 +63,12 @@ Name | This will be the Measurement name created in the Database when sending da
 
 #### Measurement Settings
 
-The behaviour of a measurement and its related metrics is given by the field `GetMode`
+Config Parameter| Description
+--- | ---
+GetMode | The behavior of a measurement and its related metrics is given by the field `GetMode`, How data are collected and organized depends on this parameter.
+Freq | The gathering frequency for only this measurement in seconds. If not set the default device gathering frequency will be set  [ only for > 0.12.0 release]
+UpdateFilterFreq | Number pof complete polls that this measurement will wait before perform a snmp table index/filter update , the final update time will be (this MeasurementFreq)*Measurement-FilterUpdate ( in seconds) . If not set the device  default filter frequency will be set [ only for > 0.12.0 release]
+
 
 
 #### Direct Value
