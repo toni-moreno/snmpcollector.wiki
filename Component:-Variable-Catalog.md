@@ -5,18 +5,18 @@ The variable catalog let us to define variable names ( and its default values if
 ## View
 Available Variables are shown as table. This will appear every time you navigate from menu.
 
-![variable_catalog](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/variable_catalog_list.JPG)
+![variable_catalog](images/webUI/InfluxServers/variable_catalog_list.JPG)
 
 
 ## Add/Edit Variables to the catalog
 
-- **Add**: In the catalog list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the catalog list click on new button ![New Button](images/webUI/Tables/new_button.JPG)
 
-- **Edit**: In the catalog list click the edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: In the catalog list click the edit's button ![Edit Button](images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
-![Edit_variables](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/variable_catalog_edit.JPG)
+![Edit_variables](images/webUI/InfluxServers/variable_catalog_edit.JPG)
 
 ### Configuration Parameters
 

@@ -6,17 +6,17 @@ This component allows the user define core metrics to be collected from the devi
 
 Configured **SNMP Metrics** are shown as table. This will appear every time you navigate from menu.
 
-![SNMP Metric List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_list.JPG)
+![SNMP Metric List](images/webUI/Metrics/config_snmp_metrics_list.JPG)
 
 ## Add/Edit SNMP Metrics
 
-- **Add**: In the SNMP Metrics list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the SNMP Metrics list click on new button ![New Button](images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on SNMP Metric edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on SNMP Metric edit's button ![Edit Button](images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
-![Create/Modify SNMP Metrics](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Metrics/config_snmp_metrics_edit.jpg)
+![Create/Modify SNMP Metrics](images/webUI/Metrics/config_snmp_metrics_edit.jpg)
 
 
 

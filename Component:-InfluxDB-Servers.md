@@ -6,18 +6,18 @@ Defined **InfluxDB Servers** where collected metrics are stored.
 
 Configured Influx Servers are shown as table. This will appear every time you navigate from menu.
 
-![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_list.jpg)
+![influx servers list](images/webUI/InfluxServers/config_influx_servers_list.jpg)
 
 
 ## Add/Edit InfluxDB output databases
 
-- **Add**: In the InfluxDB Servers list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the InfluxDB Servers list click on new button ![New Button](images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on InfluxDB edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on InfluxDB edit's button ![Edit Button](images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
-![New button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/InfluxServers/config_influx_servers_edit.jpg)
+![New button](images/webUI/InfluxServers/config_influx_servers_edit.jpg)
 
 ### Configuration Parameters
 

@@ -5,13 +5,13 @@ Create a filter directly from OID queries on related SNMP Device and related Mea
 
 Configured **Custom Filters** are shown as table. This will appear every time you navigate from menu.
 
-![Custom Filter List](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_overview.JPG)
+![Custom Filter List](images/webUI/CustomFilters/customfilter_overview.JPG)
 
 ## Add/Edit Custom Filters
 
-- **Add**: In the Custom Filters list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the Custom Filters list click on new button ![New Button](images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on Custom Filter edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on Custom Filter edit's button ![Edit Button](images/webUI/Tables/edit_button.JPG)
 
 A modal will shown up with some steps that the user must complete:
 
@@ -23,13 +23,13 @@ A modal will shown up with some steps that the user must complete:
 
 Select the `SNMP Device` to do the query:
 
-![Select Device](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_new_modal_init.JPG)
+![Select Device](images/webUI/CustomFilters/customfilter_new_modal_init.JPG)
 
 ### 2. Select related Measurement:
 
 If it has connection available, select the Measurement Group and Measurement to load the indexed OID:
 
-![Connection data panel](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_connectiondata_panel.JPG)
+![Connection data panel](images/webUI/CustomFilters/customfilter_connectiondata_panel.JPG)
 
 ### 3. Select values
 
@@ -37,13 +37,13 @@ Click on `Send Query` button and query values will shown. After that, the user c
 #### a. Query Result
 Select the values on the checkbox
 
-![Query Result](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_queryresult_panel.JPG)
+![Query Result](images/webUI/CustomFilters/customfilter_queryresult_panel.JPG)
 
 #### b. Custom Values
 
 Click on `Add Values` and Custom values form will appear:
 
-![Query Result](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_customitems_panel.JPG)
+![Query Result](images/webUI/CustomFilters/customfilter_customitems_panel.JPG)
 
 
 ### Configuration Parameters
@@ -59,4 +59,4 @@ Items| Items to filter <ul><li>TagID - Value to filter</li><li>Alias to apply on
 
 Once a Custom Filter is added, the user can create a new Measurement Filter and assign the related Measurement and Custom filter to it
 
-![Meas Filter](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/CustomFilters/customfilter_newfilter_filled.JPG)
+![Meas Filter](images/webUI/CustomFilters/customfilter_newfilter_filled.JPG)

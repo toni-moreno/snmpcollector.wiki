@@ -1,20 +1,20 @@
 <!-- Images references -->
 <!-- https://github.com/toni-moreno/snmpcollector/blob/ -->
 
-[SNMP Measurements List]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_list.JPG "SNMP Measurements"
-[New Button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG "New Button"
-[Edit Button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG "Edit Button"
-[Create/Modify Measurements]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/config_measurements_edit.JPG "Create/Modify Measurements"
-[ifMIB_MultiIndex]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/example_ifMIB_Multiindex.jpg "Example IFMIB MultiIndex"
+[SNMP Measurements List]: images/webUI/Measurements/config_measurements_list.JPG "SNMP Measurements"
+[New Button]: images/webUI/Tables/new_button.JPG "New Button"
+[Edit Button]: images/webUI/Tables/edit_button.JPG "Edit Button"
+[Create/Modify Measurements]: images/webUI/Measurements/config_measurements_edit.JPG "Create/Modify Measurements"
+[ifMIB_MultiIndex]: images/webUI/Measurements/example_ifMIB_Multiindex.jpg "Example IFMIB MultiIndex"
 
-[add_button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/add_button.jpg "Add button"
-[remove_button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/remove_button.jpg "Remove button"
-[promote_button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/promote_button.jpg "Promote button"
-[demote_button]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/demote_button.jpg "Demote button"
+[add_button]: images/webUI/Measurements/add_button.jpg "Add button"
+[remove_button]: images/webUI/Measurements/remove_button.jpg "Remove button"
+[promote_button]: images/webUI/Measurements/promote_button.jpg "Promote button"
+[demote_button]: images/webUI/Measurements/demote_button.jpg "Demote button"
 
-[multi_tagoid_example]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/multi_tagoid_example.jpg "Multi TagOID Example"
-[multi_index_options]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/multi_index_options.jpg "Multi Index Options"
-[multi_index_example]: https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/multi_index_example.jpg "Multi Index Example"
+[multi_tagoid_example]: images/webUI/Measurements/multi_tagoid_example.jpg "Multi TagOID Example"
+[multi_index_options]: images/webUI/Measurements/multi_index_options.jpg "Multi Index Options"
+[multi_index_example]: images/webUI/Measurements/multi_index_example.jpg "Multi Index Example"
 
 # Measurements
 
@@ -91,9 +91,9 @@ Report Fields | All metrics can be configured to be sent or not to the backend:<
 
 Example of valid tables:
 
-<a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed.jpg" target="_blank">
+<a href="https://raw.githubusercontent.com/wiki/toni-moreno/snmpcollector/images/webUI/Measurements/schema_indexed.jpg" target="_blank">
 
-![schema_indexed](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed.jpg "Schema Indexed")
+![schema_indexed](images/webUI/Measurements/schema_indexed.jpg "Schema Indexed")
 </a>
 
 
@@ -140,9 +140,9 @@ IndexTagFormat|(only required for SNMP Table based data) enable custom format fo
 Fields | A list of MetricID which will be part of this measurement and what to do with the value. On `Value` measurements only metrics that are not-indexed should be added
 Report Fields | All metrics can be configured to be sent or not to the backend:<br><ul><li><strong>Report always:</strong>in this mode the vale gathered for this Metric by the agent will be sent to the output db</li><li><strong>Never report:</strong>in this mode the value gathered for this metric will not be sent, it has sense when we need this value as a input parameter for computed metrics (metrics of type String-Eval) </li> <li><strong>Report if non zero:</strong>in this  mode the value is not sent if the result cooked or captured is `0`</li><ul>
 
-<a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_it.jpg" target="_blank">
+<a href="https://raw.githubusercontent.com/wiki/toni-moreno/snmpcollector/images/webUI/Measurements/schema_indexed_it.jpg" target="_blank">
 
-![schema_indexed_it](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_it.jpg)
+![schema_indexed_it](images/webUI/Measurements/schema_indexed_it.jpg)
 
 </a>
 
@@ -222,9 +222,9 @@ The following buttons allow to reorder and delete defined TagOIDs:
 
 **Example of valid tables**:
 
-<a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_mit.jpg" target="_blank">
+<a href="https://raw.githubusercontent.com/wiki/toni-moreno/snmpcollector/images/webUI/Measurements/schema_indexed_mit.jpg" target="_blank">
 
-![schema_indexed_mit](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_mit.jpg)
+![schema_indexed_mit](images/webUI/Measurements/schema_indexed_mit.jpg)
 
 </a>
 
@@ -349,9 +349,9 @@ The following buttons allow to reorder and delete defined Multi Indexes:
 
 Multi Indexes allows the user to define several internal measurements to retrieve different tags and identifies and build a custom index to use it on metrics
 
-<a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg" target="_blank">
+<a href="https://raw.githubusercontent.com/wiki/toni-moreno/snmpcollector/images/webUI/Measurements/schema_indexed_multiple.jpg" target="_blank">
 
-![schema_indexed_multiple](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_indexed_multiple.jpg)
+![schema_indexed_multiple](images/webUI/Measurements/schema_indexed_multiple.jpg)
 
 </a>
 
@@ -727,9 +727,9 @@ When building the result, all the measurements will be ordered based on dependen
 
 The building index schema follows as:
 
-<a href="https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg" target="_blank">
+<a href="https://raw.githubusercontent.com/wiki/toni-moreno/snmpcollector/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg" target="_blank">
 
-![schema_example_multiple_indexes_ifmib](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg)
+![schema_example_multiple_indexes_ifmib](images/webUI/Measurements/schema_example_multiple_indexes_ifmib.jpg)
 
 </a>
 

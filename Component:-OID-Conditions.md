@@ -6,18 +6,18 @@ This component allows the user define some conditions based on OID query and rul
 
 Configured **OID Conditions** are shown as table. This will appear every time you navigate from menu.
 
-![influx servers list](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_list.jpg.JPG)
+![influx servers list](images/webUI/OIDConditions/config_oid_conditions_list.jpg.JPG)
 
 
 ## Add/Edit OID Conditions
 
-- **Add**: In the OID Conditions list click on new button ![New Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/new_button.JPG)
+- **Add**: In the OID Conditions list click on new button ![New Button](images/webUI/Tables/new_button.JPG)
 
-- **Edit**: Click on OID Condition edit's button ![Edit Button](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/Tables/edit_button.JPG)
+- **Edit**: Click on OID Condition edit's button ![Edit Button](images/webUI/Tables/edit_button.JPG)
 
 The Create/Modify form will show up:
 
-![Edit/Modify OID Conditions](https://github.com/toni-moreno/snmpcollector/blob/gh-pages/images/webUI/OIDConditions/config_oid_conditions_edit.jpg)
+![Edit/Modify OID Conditions](images/webUI/OIDConditions/config_oid_conditions_edit.jpg)
 
 ### Configuration Parameters
 
