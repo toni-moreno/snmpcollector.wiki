@@ -17,7 +17,7 @@ This example will show up how to retrieve CPU per core metrics from a Cisco Devi
 ---
 
 - Example: Retrieve metrics from Cisco CPMCore - CISCO-PROCESS-MIB
-  - 0. Prerequisites : What and from we are going to collect our data?
+  - 0 Prerequisites : What and from we are going to collect our data?
     - 0.1 SNMP Device model
     - 0.2 Select metrics to collect data
       - 0.2.1 CPU Total usage
@@ -26,17 +26,17 @@ This example will show up how to retrieve CPU per core metrics from a Cisco Devi
     - 0.3 Measurements
   - 1 Configuring metrics
   - 2 Configuring measurements
-    - 2.1 Overview
-    - 2.2 Index 0 | Cisco module
-    - 2.3 Index 1 | Core Index
-  - 3. Configuring Measurement Group
-  - 4. Configuring Device
-  - 5. Reload configuration
-  - 6. Check your results!
+    * 2.1 Overview
+    * 2.2 Index 0 | Cisco module
+    * 2.3 Index 1 | Core Index
+  - 3 Configuring Measurement Group
+  - 4 Configuring Device
+  - 5 Reload configuration
+  - 6 Check your results!
 
 ---
 
-## 0. Prerequisites : What and from we are going to collect our data?
+## 0 Prerequisites : What and from we are going to collect our data?
 
 ### 0.1 SNMP Device model
 In order to select the correct metrics for our device, we must check first what model it is.
@@ -304,7 +304,7 @@ At this point, we will have that the `IDX{1}` will be:
 
 ```
 
-## 3. Configuring Measurement Group
+## 3 Configuring Measurement Group
 
 Go to menu and click over `Measurement Group` section
 Create a `+ New` Measurement Group and fill it with:
@@ -318,17 +318,17 @@ Measurements | cisco_cpmCore | Measurement from cisco_cpmCore
    :information_source: Cisco_cpmCore measurement group with cpmCore stats entry
 </p>
 
-## 4. Configuring Device
+## 4 Configuring Device
 
 Attach your new measurement group and filters to the existing Device enabled
 
 
-## 5. Reload configuration
+## 5 Reload configuration
 
 In order to reload configuration you must click on the menu item `Reload Config`. Once the SNMP Collector will receive the signal and it will try to reload all configuration. During that process you won't be able to navigate until the process is finished. 
 
 
-## 6. Check your results!
+## 6 Check your results!
 
 See what are you collecting from the Runtime component!
 - Click on `Runtime` menu item
