@@ -1,6 +1,8 @@
-# Review Logs
+# Troubleshooting
 
-snmpcollector has a complete set of log files to review all what is happening while gathering snmp data from our infrastructure. All logs are located in the same directory LOG_DIR.
+## Logs
+
+SNMPCollector has a complete set of log files to review all what is happening while gathering snmp data from our infrastructure. All logs are located in the same directory LOG_DIR.
 
 Default LOG_DIR is at `/var/log/snmpcollector` if snmpcollector has been installed with  debian and redhat based packages. is  at `/opt/snmpcollector/log` in docker and always can be set with -log option  passed to the snmpcollector binary.
 
@@ -50,13 +52,13 @@ Default Level: set in the main config.toml file under the general section
 Supported Levels:  on/off ( debug = true /  debug = false)
 Can be changed online?: no
 
-# Self Monitoring 
+## Self Monitoring
+
 When snmpcollector has self-monitoring activate it can send data from itself to the "default" backend (you should have both selfmon active and one influx backend configured with id = "default".
 
 You can activate on the main config file config.toml on the [selfmon] section.
 
-
-````toml
+```toml
 [selfmon]
  #enable true/false enable/disable self monitoring
  enabled = true
@@ -68,10 +70,20 @@ You can activate on the main config file config.toml on the [selfmon] section.
  inheritdevicetags = true
  #adds extra tags to the measurement config should be set as a csv - tag=value1,tag2=value2,...,tagN=valN
  extratags = [ "instance=snmpcollector01" ]
-````
+```
 When active it will send 2 measurements.
 
- ### defined measurements
+### Dashboards
+
+The following dashboards allow the user to see the internal statistics of SNMPCollector to know the status of the platform
+
+Dashboard | Descripton | Required version
+--- | --- | ---
+[snmpcollector_platform_instance](./dashboards/snmpcollector_platform_instance.json) | Overview metrics to know the SNMPCollector instance status | <ul><li>SNMPCollector: 0.12.0+</li><li>Grafana: 7.5.5+</li></ul>
+[snmpcollector_platform_device](./dashboards/snmpcollector_platform_device.json) | Detailed device view to show the device stats on a SNMPCollector instance | <ul><li>SNMPCollector: 0.12.0+</li><li>Grafana: 7.5.5+</li></ul>
+[snmpcollector_platform_measurement](./dashboards/snmpcollector_platform_measurement.json) | Detailed measurement view to show the device stats on a SNMPCollector instance | <ul><li>SNMPCollector: 0.12.0+</li><li>Grafana: 7.5.5+</li></ul>
+
+### Defined Measurements
 
 These are the defined measurements, where user can add prefix in the config.toml if needed.
 
@@ -97,11 +109,11 @@ __gc.pause_per_second__ |memStats.PauseTotalNs | ms/second|  accumulated paused 
 __gc.gc_per_interval__ | memStats.NumGC | #gc/second |number of gc's since last gathered statistic
 __gc.gc_per_second__ |memStats.NumGC |#gc/second|number of gc's per second ( normalized)
 
- #### selfmon_device_stats [> 0.12.0]
+#### selfmon_device_stats [> 0.12.0]
 
 From 0.12.0 statistics are taken from each measurement,  could apply only on the measurement (M) or also could apply on device with some special kind of consolidation for the device period ( M/D )
 
-FieldName | type | Apply on (M/D) | Description in Measurement Context | description y device context 
+FieldName | type | Apply on (M/D) | Description in Measurement Context | description y device context
 ----------|------|----------------|------------------------------------|---------------------------------
 __active_value__ | integer | M/D | 0 not active / 1 active, ,where activation depends on the device config | active for configuration
 __connected_value__ | integer | M/D | 0 not connected / 1 connected | 0 not connected if all measurements in the last gather period appears as not connected
@@ -147,7 +159,6 @@ __metric_sent_errors__| number of metrics  (taken as fields) with errors for all
 __measurement_sent__| (number of  series build to send as a single request sent to the backend)
 __measurement_sent_errors__| number of series build to send as a single request  with errors for all measurements
 
-
 #### selfmon_outdb_stats
 
 field | description
@@ -163,6 +174,3 @@ __write_time_avg__ | (only if write_sent > 0) average response time for all writ
 __fields_sent__ | number of fields sent to the DB on the last period
 __fields_sent_max__ | max number of fields sent to the DB on the last period
 __buffer_percent_used__| percent of the usage of the total buffer used for each.
-
-
-Use this [GRAFANA SNMPCOLLECTOR DEVICE STATISTICS DASHBOARD](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_DEVICESTATISTICS.json) to see your device stats and  this [GRAFANA SNMPCOLLECTOR GVM STATISTICS DASHBOARD ](https://raw.githubusercontent.com/toni-moreno/snmpcollector/gh-pages/dashboards/GRAFANA_SNMPCOLLECTOR_GVM.json) to see internal Golang Virtual Machine evolution
