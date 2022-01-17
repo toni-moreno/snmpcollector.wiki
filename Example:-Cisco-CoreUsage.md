@@ -24,15 +24,15 @@ This example will show up how to retrieve CPU per core metrics from a Cisco Devi
       - 0.2.1 CPU per Core usage
       - 0.2.2 Indexes
     - 0.3 Measurements
-- 1 Configuring metrics
-- 2 Configuring measurements
-  - 2.1 Overview
-  - 2.2 Index 0 | Cisco module
-  - 2.3 Index 1 | Core Index
+  - 1 Configuring metrics
+  - 2 Configuring measurements
+    - 2.1 Overview
+    - 2.2 Index 0 | Cisco module
+    - 2.3 Index 1 | Core Index
   - 3. Configuring Measurement Group
-  - 1.5 Configuring Device
-  - 1.6 Reload configuration
-  - 1.7 Check your results!
+  - 4. Configuring Device
+  - 5. Reload configuration
+  - 6. Check your results!
 
 ---
 
@@ -318,17 +318,17 @@ Measurements | cisco_cpmCore | Measurement from cisco_cpmCore
    :information_source: Cisco_cpmCore measurement group with cpmCore stats entry
 </p>
 
-## 1.5 Configuring Device
+## 4. Configuring Device
 
 Attach your new measurement group and filters to the existing Device enabled
 
 
-## 1.6 Reload configuration
+## 5. Reload configuration
 
 In order to reload configuration you must click on the menu item `Reload Config`. Once the SNMP Collector will receive the signal and it will try to reload all configuration. During that process you won't be able to navigate until the process is finished. 
 
 
-## 1.7 Check your results!
+## 6. Check your results!
 
 See what are you collecting from the Runtime component!
 - Click on `Runtime` menu item
